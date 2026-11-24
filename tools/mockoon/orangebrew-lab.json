@@ -1,0 +1,1533 @@
+{
+  "uuid": "3f8c1d8b-3a32-48e6-85d9-3170d2d5ce1b",
+  "lastMigration": 33,
+  "name": "OrangeBrew — учебный Mockoon",
+  "endpointPrefix": "",
+  "latency": 0,
+  "port": 4011,
+  "hostname": "127.0.0.1",
+  "folders": [],
+  "routes": [
+    {
+      "uuid": "0de95ee0-f603-498b-8228-b38f0f49e438",
+      "type": "http",
+      "documentation": "",
+      "method": "get",
+      "endpoint": "health",
+      "responses": [
+        {
+          "uuid": "913e6667-b0b9-4b3e-8a62-9f07b4515ae9",
+          "body": "{\n  \"ok\": true,\n  \"service\": \"orangebrew-mockoon-lab\"\n}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "Учебный Mockoon работает",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "f214a67c-96c4-4687-85a6-9ed49d0868ed",
+      "type": "http",
+      "documentation": "Только синтетические учётные данные. Это упражнение на AND rules; реальных пользователей и JWT здесь нет.",
+      "method": "post",
+      "endpoint": "auth/login",
+      "responses": [
+        {
+          "uuid": "4bdaa2fc-de08-4282-8e45-44418147a3e7",
+          "body": "{\n  \"error\": \"Invalid mock credentials\"\n}",
+          "latency": 0,
+          "statusCode": 401,
+          "label": "401 — логин: mock-user / mock-password",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "fb218e94-976c-4af9-8b63-507cd69678b7",
+          "body": "{\n  \"token\": \"mock-lab-token\",\n  \"user\": {\n    \"id\": 1,\n    \"username\": \"mock-user\",\n    \"email\": \"mock@example.invalid\",\n    \"role\": \"user\",\n    \"subscription_tier\": \"trial\"\n  }\n}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "200 — учебный вход",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "body",
+              "modifier": "username",
+              "value": "mock-user",
+              "operator": "equals",
+              "invert": false
+            },
+            {
+              "target": "body",
+              "modifier": "password",
+              "value": "mock-password",
+              "operator": "equals",
+              "invert": false
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "7cd3fca2-679c-49f5-8566-02f26606b4f2",
+      "type": "http",
+      "documentation": "",
+      "method": "get",
+      "endpoint": "auth/me",
+      "responses": [
+        {
+          "uuid": "452e6781-22e9-469b-8e06-ec7f88714cd1",
+          "body": "{\n  \"error\": \"Mock lab: use Authorization: Bearer mock-lab-token\"\n}",
+          "latency": 0,
+          "statusCode": 401,
+          "label": "401 — учебный токен отсутствует / unauthorized",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "header",
+              "modifier": "Authorization",
+              "value": "Bearer mock-lab-token",
+              "operator": "equals",
+              "invert": true
+            },
+            {
+              "target": "header",
+              "modifier": "X-Mock-Scenario",
+              "value": "unauthorized",
+              "operator": "equals",
+              "invert": false
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "13334395-9446-4cc5-8c05-6832943f4ead",
+          "body": "{\n  \"error\": \"Mock equipment unavailable\"\n}",
+          "latency": 0,
+          "statusCode": 503,
+          "label": "503 — сценарий error",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "header",
+              "modifier": "X-Mock-Scenario",
+              "value": "error",
+              "operator": "equals",
+              "invert": false
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "9366da5b-4cb8-44c3-8bb2-fa60b15d4729",
+          "body": "{\n  \"id\": 1,\n  \"username\": \"mock-user\",\n  \"email\": \"mock@example.invalid\",\n  \"role\": \"user\",\n  \"subscription_tier\": \"trial\"\n}",
+          "latency": 1500,
+          "statusCode": 200,
+          "label": "auth/me: slow — задержка 1500 мс",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "header",
+              "modifier": "X-Mock-Scenario",
+              "value": "slow",
+              "operator": "equals",
+              "invert": false
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "fdd909c8-36f3-465c-8b21-4562a87d586e",
+          "body": "{\n  \"id\": 1,\n  \"username\": \"mock-user\",\n  \"email\": \"mock@example.invalid\",\n  \"role\": \"user\",\n  \"subscription_tier\": \"trial\"\n}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "auth/me: normal",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "96800477-3e2b-4bee-8903-d6546577d797",
+      "type": "http",
+      "documentation": "",
+      "method": "get",
+      "endpoint": "api/devices",
+      "responses": [
+        {
+          "uuid": "452e6781-22e9-469b-8e06-ec7f88714cd1",
+          "body": "{\n  \"error\": \"Mock lab: use Authorization: Bearer mock-lab-token\"\n}",
+          "latency": 0,
+          "statusCode": 401,
+          "label": "401 — учебный токен отсутствует / unauthorized",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "header",
+              "modifier": "Authorization",
+              "value": "Bearer mock-lab-token",
+              "operator": "equals",
+              "invert": true
+            },
+            {
+              "target": "header",
+              "modifier": "X-Mock-Scenario",
+              "value": "unauthorized",
+              "operator": "equals",
+              "invert": false
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "13334395-9446-4cc5-8c05-6832943f4ead",
+          "body": "{\n  \"error\": \"Mock equipment unavailable\"\n}",
+          "latency": 0,
+          "statusCode": 503,
+          "label": "503 — сценарий error",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "header",
+              "modifier": "X-Mock-Scenario",
+              "value": "error",
+              "operator": "equals",
+              "invert": false
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "0ebd4872-550f-4941-8d89-16dca2af571a",
+          "body": "[\n  {\n    \"id\": \"sim-lab-01\",\n    \"name\": \"Учебная ESP32\",\n    \"role\": \"boiler\",\n    \"status\": \"online\",\n    \"user_id\": 1\n  }\n]",
+          "latency": 1500,
+          "statusCode": 200,
+          "label": "api/devices: slow — задержка 1500 мс",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "header",
+              "modifier": "X-Mock-Scenario",
+              "value": "slow",
+              "operator": "equals",
+              "invert": false
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "1f8e3241-5403-42ff-89de-114967c50ff2",
+          "body": "[\n  {\n    \"id\": \"sim-lab-01\",\n    \"name\": \"Учебная ESP32\",\n    \"role\": \"boiler\",\n    \"status\": \"online\",\n    \"user_id\": 1\n  }\n]",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "api/devices: normal",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "79e330fc-6f9d-4955-8645-36be1be798d0",
+      "type": "http",
+      "documentation": "X-Mock-Scenario: slow, error, unauthorized, sensor-missing. Без заголовка — normal.",
+      "method": "get",
+      "endpoint": "api/sensors",
+      "responses": [
+        {
+          "uuid": "452e6781-22e9-469b-8e06-ec7f88714cd1",
+          "body": "{\n  \"error\": \"Mock lab: use Authorization: Bearer mock-lab-token\"\n}",
+          "latency": 0,
+          "statusCode": 401,
+          "label": "401 — учебный токен отсутствует / unauthorized",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "header",
+              "modifier": "Authorization",
+              "value": "Bearer mock-lab-token",
+              "operator": "equals",
+              "invert": true
+            },
+            {
+              "target": "header",
+              "modifier": "X-Mock-Scenario",
+              "value": "unauthorized",
+              "operator": "equals",
+              "invert": false
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "6dc69833-5a58-4be3-8c5a-68ad32489006",
+          "body": "{}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "sensor-missing — нет показаний",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "header",
+              "modifier": "X-Mock-Scenario",
+              "value": "sensor-missing",
+              "operator": "equals",
+              "invert": false
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "13334395-9446-4cc5-8c05-6832943f4ead",
+          "body": "{\n  \"error\": \"Mock equipment unavailable\"\n}",
+          "latency": 0,
+          "statusCode": 503,
+          "label": "503 — сценарий error",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "header",
+              "modifier": "X-Mock-Scenario",
+              "value": "error",
+              "operator": "equals",
+              "invert": false
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "a992ce1c-6771-4a36-8582-0c4d91e197ef",
+          "body": "{\"boiler\":{\"value\":65,\"timestamp\":{{now 'T'}} },\"column\":{\"value\":45,\"timestamp\":{{now 'T'}} }}",
+          "latency": 1500,
+          "statusCode": 200,
+          "label": "api/sensors: slow — задержка 1500 мс",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "header",
+              "modifier": "X-Mock-Scenario",
+              "value": "slow",
+              "operator": "equals",
+              "invert": false
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "771aa2e2-6a44-44f7-8939-c42a886f3261",
+          "body": "{\"boiler\":{\"value\":65,\"timestamp\":{{now 'T'}} },\"column\":{\"value\":45,\"timestamp\":{{now 'T'}} }}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "api/sensors: normal",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "70a497e1-2808-4718-81f5-68aa28d1d382",
+      "type": "http",
+      "documentation": "",
+      "method": "get",
+      "endpoint": "api/sensors/discovered",
+      "responses": [
+        {
+          "uuid": "452e6781-22e9-469b-8e06-ec7f88714cd1",
+          "body": "{\n  \"error\": \"Mock lab: use Authorization: Bearer mock-lab-token\"\n}",
+          "latency": 0,
+          "statusCode": 401,
+          "label": "401 — учебный токен отсутствует / unauthorized",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "header",
+              "modifier": "Authorization",
+              "value": "Bearer mock-lab-token",
+              "operator": "equals",
+              "invert": true
+            },
+            {
+              "target": "header",
+              "modifier": "X-Mock-Scenario",
+              "value": "unauthorized",
+              "operator": "equals",
+              "invert": false
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "8885e338-e7cd-4a74-8d6a-15feb7867521",
+          "body": "[]",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "sensor-missing — датчики не обнаружены",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "header",
+              "modifier": "X-Mock-Scenario",
+              "value": "sensor-missing",
+              "operator": "equals",
+              "invert": false
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "13334395-9446-4cc5-8c05-6832943f4ead",
+          "body": "{\n  \"error\": \"Mock equipment unavailable\"\n}",
+          "latency": 0,
+          "statusCode": 503,
+          "label": "503 — сценарий error",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "header",
+              "modifier": "X-Mock-Scenario",
+              "value": "error",
+              "operator": "equals",
+              "invert": false
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "36287e95-7554-445b-8c44-9ec56000c86b",
+          "body": "[{\"address\":\"28ff000000000001\",\"temp\":65,\"deviceId\":\"sim-lab-01\",\"lastSeen\":{{now 'T'}} },{\"address\":\"28ff000000000002\",\"temp\":45,\"deviceId\":\"sim-lab-01\",\"lastSeen\":{{now 'T'}} }]",
+          "latency": 1500,
+          "statusCode": 200,
+          "label": "api/sensors/discovered: slow — задержка 1500 мс",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "header",
+              "modifier": "X-Mock-Scenario",
+              "value": "slow",
+              "operator": "equals",
+              "invert": false
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "87fb08c3-6ac6-457b-8def-3305534e1c1d",
+          "body": "[{\"address\":\"28ff000000000001\",\"temp\":65,\"deviceId\":\"sim-lab-01\",\"lastSeen\":{{now 'T'}} },{\"address\":\"28ff000000000002\",\"temp\":45,\"deviceId\":\"sim-lab-01\",\"lastSeen\":{{now 'T'}} }]",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "api/sensors/discovered: normal",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "cd5c421f-0b44-4e95-8018-15f669dd6e0e",
+      "type": "http",
+      "documentation": "",
+      "method": "get",
+      "endpoint": "api/sensors/config",
+      "responses": [
+        {
+          "uuid": "452e6781-22e9-469b-8e06-ec7f88714cd1",
+          "body": "{\n  \"error\": \"Mock lab: use Authorization: Bearer mock-lab-token\"\n}",
+          "latency": 0,
+          "statusCode": 401,
+          "label": "401 — учебный токен отсутствует / unauthorized",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "header",
+              "modifier": "Authorization",
+              "value": "Bearer mock-lab-token",
+              "operator": "equals",
+              "invert": true
+            },
+            {
+              "target": "header",
+              "modifier": "X-Mock-Scenario",
+              "value": "unauthorized",
+              "operator": "equals",
+              "invert": false
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "13334395-9446-4cc5-8c05-6832943f4ead",
+          "body": "{\n  \"error\": \"Mock equipment unavailable\"\n}",
+          "latency": 0,
+          "statusCode": 503,
+          "label": "503 — сценарий error",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "header",
+              "modifier": "X-Mock-Scenario",
+              "value": "error",
+              "operator": "equals",
+              "invert": false
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "ccd6c488-3891-4862-8c14-c511442da15b",
+          "body": "[\n  {\n    \"address\": \"28ff000000000001\",\n    \"name\": \"Котёл\",\n    \"role\": \"boiler\",\n    \"device_id\": \"sim-lab-01\",\n    \"color\": \"#ff9800\",\n    \"offset\": 0,\n    \"enabled\": 1\n  },\n  {\n    \"address\": \"28ff000000000002\",\n    \"name\": \"Колонна\",\n    \"role\": \"column\",\n    \"device_id\": \"sim-lab-01\",\n    \"color\": \"#03a9f4\",\n    \"offset\": 0,\n    \"enabled\": 1\n  }\n]",
+          "latency": 1500,
+          "statusCode": 200,
+          "label": "api/sensors/config: slow — задержка 1500 мс",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "header",
+              "modifier": "X-Mock-Scenario",
+              "value": "slow",
+              "operator": "equals",
+              "invert": false
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "3c4aec3e-c56c-4010-864b-309760044e83",
+          "body": "[\n  {\n    \"address\": \"28ff000000000001\",\n    \"name\": \"Котёл\",\n    \"role\": \"boiler\",\n    \"device_id\": \"sim-lab-01\",\n    \"color\": \"#ff9800\",\n    \"offset\": 0,\n    \"enabled\": 1\n  },\n  {\n    \"address\": \"28ff000000000002\",\n    \"name\": \"Колонна\",\n    \"role\": \"column\",\n    \"device_id\": \"sim-lab-01\",\n    \"color\": \"#03a9f4\",\n    \"offset\": 0,\n    \"enabled\": 1\n  }\n]",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "api/sensors/config: normal",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "42df95c4-82b7-43c9-82b4-f376609a74ac",
+      "type": "http",
+      "documentation": "Значения heater и pump живут в global variables до перезапуска Mockoon.",
+      "method": "get",
+      "endpoint": "api/control",
+      "responses": [
+        {
+          "uuid": "452e6781-22e9-469b-8e06-ec7f88714cd1",
+          "body": "{\n  \"error\": \"Mock lab: use Authorization: Bearer mock-lab-token\"\n}",
+          "latency": 0,
+          "statusCode": 401,
+          "label": "401 — учебный токен отсутствует / unauthorized",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "header",
+              "modifier": "Authorization",
+              "value": "Bearer mock-lab-token",
+              "operator": "equals",
+              "invert": true
+            },
+            {
+              "target": "header",
+              "modifier": "X-Mock-Scenario",
+              "value": "unauthorized",
+              "operator": "equals",
+              "invert": false
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "13334395-9446-4cc5-8c05-6832943f4ead",
+          "body": "{\n  \"error\": \"Mock equipment unavailable\"\n}",
+          "latency": 0,
+          "statusCode": 503,
+          "label": "503 — сценарий error",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "header",
+              "modifier": "X-Mock-Scenario",
+              "value": "error",
+              "operator": "equals",
+              "invert": false
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "c73f1b94-f137-4b22-8839-b695ab0d9eca",
+          "body": "{\"heater\":{{getGlobalVar 'heater' null 0}},\"cooler\":0,\"pump\":{{getGlobalVar 'pump' null false}},\"dephleg\":0,\"dephlegMode\":\"manual\"}",
+          "latency": 1500,
+          "statusCode": 200,
+          "label": "api/control: slow — задержка 1500 мс",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "header",
+              "modifier": "X-Mock-Scenario",
+              "value": "slow",
+              "operator": "equals",
+              "invert": false
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "d767c67a-a4e2-4e42-8ab7-405a7d0b4b74",
+          "body": "{\"heater\":{{getGlobalVar 'heater' null 0}},\"cooler\":0,\"pump\":{{getGlobalVar 'pump' null false}},\"dephleg\":0,\"dephlegMode\":\"manual\"}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "api/control: normal",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "9cefbab9-fb4c-4f46-88e5-9264359ccfdb",
+      "type": "http",
+      "documentation": "Упражнение: JSON Schema проверяет value; setGlobalVar сохраняет мощность. Учебный endpoint строже текущего backend, который ограничивает значение диапазоном.",
+      "method": "post",
+      "endpoint": "api/control/heater",
+      "responses": [
+        {
+          "uuid": "452e6781-22e9-469b-8e06-ec7f88714cd1",
+          "body": "{\n  \"error\": \"Mock lab: use Authorization: Bearer mock-lab-token\"\n}",
+          "latency": 0,
+          "statusCode": 401,
+          "label": "401 — учебный токен отсутствует / unauthorized",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "header",
+              "modifier": "Authorization",
+              "value": "Bearer mock-lab-token",
+              "operator": "equals",
+              "invert": true
+            },
+            {
+              "target": "header",
+              "modifier": "X-Mock-Scenario",
+              "value": "unauthorized",
+              "operator": "equals",
+              "invert": false
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "d7a340dd-4f0f-4816-8515-e24419df4a1c",
+          "body": "{\n  \"error\": \"value must be an integer between 0 and 100\"\n}",
+          "latency": 0,
+          "statusCode": 400,
+          "label": "400 — value должен быть целым числом от 0 до 100",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "body",
+              "modifier": "",
+              "value": "heaterSchema",
+              "operator": "valid_json_schema",
+              "invert": true
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "13334395-9446-4cc5-8c05-6832943f4ead",
+          "body": "{\n  \"error\": \"Mock equipment unavailable\"\n}",
+          "latency": 0,
+          "statusCode": 503,
+          "label": "503 — сценарий error",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "header",
+              "modifier": "X-Mock-Scenario",
+              "value": "error",
+              "operator": "equals",
+              "invert": false
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "202ee0a7-34ec-4942-80d6-6ec61eb14a5d",
+          "body": "{{setGlobalVar 'heater' (bodyRaw 'value')}}{\"ok\":true,\"heater\":{{bodyRaw 'value'}} }",
+          "latency": 1500,
+          "statusCode": 200,
+          "label": "api/control/heater: slow — задержка 1500 мс",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "header",
+              "modifier": "X-Mock-Scenario",
+              "value": "slow",
+              "operator": "equals",
+              "invert": false
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "e3ed30b8-f3fd-4c93-8741-93b741c7d506",
+          "body": "{{setGlobalVar 'heater' (bodyRaw 'value')}}{\"ok\":true,\"heater\":{{bodyRaw 'value'}} }",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "api/control/heater: normal",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "d063ab50-3f1c-4bc6-8864-f8f274235556",
+      "type": "http",
+      "documentation": "",
+      "method": "post",
+      "endpoint": "api/control/pump",
+      "responses": [
+        {
+          "uuid": "452e6781-22e9-469b-8e06-ec7f88714cd1",
+          "body": "{\n  \"error\": \"Mock lab: use Authorization: Bearer mock-lab-token\"\n}",
+          "latency": 0,
+          "statusCode": 401,
+          "label": "401 — учебный токен отсутствует / unauthorized",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "header",
+              "modifier": "Authorization",
+              "value": "Bearer mock-lab-token",
+              "operator": "equals",
+              "invert": true
+            },
+            {
+              "target": "header",
+              "modifier": "X-Mock-Scenario",
+              "value": "unauthorized",
+              "operator": "equals",
+              "invert": false
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "0042941f-97cb-44a0-80ac-8bc6028dab30",
+          "body": "{\n  \"error\": \"value must be boolean\"\n}",
+          "latency": 0,
+          "statusCode": 400,
+          "label": "400 — value должен быть boolean",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "body",
+              "modifier": "",
+              "value": "pumpSchema",
+              "operator": "valid_json_schema",
+              "invert": true
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "13334395-9446-4cc5-8c05-6832943f4ead",
+          "body": "{\n  \"error\": \"Mock equipment unavailable\"\n}",
+          "latency": 0,
+          "statusCode": 503,
+          "label": "503 — сценарий error",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "header",
+              "modifier": "X-Mock-Scenario",
+              "value": "error",
+              "operator": "equals",
+              "invert": false
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "47c87492-cc90-4aee-8235-1cc3b6d1d3b3",
+          "body": "{{setGlobalVar 'pump' (bodyRaw 'value')}}{\"ok\":true,\"pump\":{{bodyRaw 'value'}} }",
+          "latency": 1500,
+          "statusCode": 200,
+          "label": "api/control/pump: slow — задержка 1500 мс",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "header",
+              "modifier": "X-Mock-Scenario",
+              "value": "slow",
+              "operator": "equals",
+              "invert": false
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "4cc66415-8ee5-4cbe-88cf-eacbb24a2765",
+          "body": "{{setGlobalVar 'pump' (bodyRaw 'value')}}{\"ok\":true,\"pump\":{{bodyRaw 'value'}} }",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "api/control/pump: normal",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "7fff2edc-4b62-469a-86e7-68c3883e6dba",
+      "type": "http",
+      "documentation": "",
+      "method": "post",
+      "endpoint": "api/control/emergency-stop",
+      "responses": [
+        {
+          "uuid": "452e6781-22e9-469b-8e06-ec7f88714cd1",
+          "body": "{\n  \"error\": \"Mock lab: use Authorization: Bearer mock-lab-token\"\n}",
+          "latency": 0,
+          "statusCode": 401,
+          "label": "401 — учебный токен отсутствует / unauthorized",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "header",
+              "modifier": "Authorization",
+              "value": "Bearer mock-lab-token",
+              "operator": "equals",
+              "invert": true
+            },
+            {
+              "target": "header",
+              "modifier": "X-Mock-Scenario",
+              "value": "unauthorized",
+              "operator": "equals",
+              "invert": false
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "13334395-9446-4cc5-8c05-6832943f4ead",
+          "body": "{\n  \"error\": \"Mock equipment unavailable\"\n}",
+          "latency": 0,
+          "statusCode": 503,
+          "label": "503 — сценарий error",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "header",
+              "modifier": "X-Mock-Scenario",
+              "value": "error",
+              "operator": "equals",
+              "invert": false
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "91005344-71cb-4b99-80c2-a10aa4362b04",
+          "body": "{{setGlobalVar 'heater' 0}}{{setGlobalVar 'pump' false}}{\"ok\":true,\"heater\":0,\"pump\":false}",
+          "latency": 1500,
+          "statusCode": 200,
+          "label": "api/control/emergency-stop: slow — задержка 1500 мс",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "header",
+              "modifier": "X-Mock-Scenario",
+              "value": "slow",
+              "operator": "equals",
+              "invert": false
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "d78049b3-0484-4e00-84d9-28b6c3d332f2",
+          "body": "{{setGlobalVar 'heater' 0}}{{setGlobalVar 'pump' false}}{\"ok\":true,\"heater\":0,\"pump\":false}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "api/control/emergency-stop: normal",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "161a8b52-19be-457b-869b-9b0b5ba2e9be",
+      "type": "http",
+      "documentation": "",
+      "method": "get",
+      "endpoint": "api/process/status",
+      "responses": [
+        {
+          "uuid": "452e6781-22e9-469b-8e06-ec7f88714cd1",
+          "body": "{\n  \"error\": \"Mock lab: use Authorization: Bearer mock-lab-token\"\n}",
+          "latency": 0,
+          "statusCode": 401,
+          "label": "401 — учебный токен отсутствует / unauthorized",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "header",
+              "modifier": "Authorization",
+              "value": "Bearer mock-lab-token",
+              "operator": "equals",
+              "invert": true
+            },
+            {
+              "target": "header",
+              "modifier": "X-Mock-Scenario",
+              "value": "unauthorized",
+              "operator": "equals",
+              "invert": false
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "13334395-9446-4cc5-8c05-6832943f4ead",
+          "body": "{\n  \"error\": \"Mock equipment unavailable\"\n}",
+          "latency": 0,
+          "statusCode": 503,
+          "label": "503 — сценарий error",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "header",
+              "modifier": "X-Mock-Scenario",
+              "value": "error",
+              "operator": "equals",
+              "invert": false
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "c4277621-4006-4af0-8fd2-8cf42ec9a73e",
+          "body": "{\n  \"status\": \"IDLE\",\n  \"mode\": null,\n  \"currentStepIndex\": 0,\n  \"targetTemp\": null\n}",
+          "latency": 1500,
+          "statusCode": 200,
+          "label": "api/process/status: slow — задержка 1500 мс",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "header",
+              "modifier": "X-Mock-Scenario",
+              "value": "slow",
+              "operator": "equals",
+              "invert": false
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "249293a3-e4d0-4287-8316-7f074e1aa619",
+          "body": "{\n  \"status\": \"IDLE\",\n  \"mode\": null,\n  \"currentStepIndex\": 0,\n  \"targetTemp\": null\n}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "api/process/status: normal",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "b56a6b77-2965-4b98-8396-ff1e9fc6e773",
+      "type": "ws",
+      "documentation": "Учебный WebSocket-СЕРВЕР: отправляет снимок раз в секунду. Это не ESP32-клиент и не канал настоящего backend.",
+      "method": "",
+      "endpoint": "lab/telemetry",
+      "responses": [
+        {
+          "uuid": "24c6fede-48f5-4dea-8e45-ce9c930c994b",
+          "body": "{\"type\":\"sensors\",\"data\":{\"boiler\":{\"value\":65,\"timestamp\":{{now 'T'}} },\"column\":{\"value\":45,\"timestamp\":{{now 'T'}} }},\"timestamp\":{{now 'T'}} }",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "Поток заранее заданных показаний",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": "UNICAST",
+      "streamingInterval": 1000
+    }
+  ],
+  "rootChildren": [
+    {
+      "type": "route",
+      "uuid": "0de95ee0-f603-498b-8228-b38f0f49e438"
+    },
+    {
+      "type": "route",
+      "uuid": "f214a67c-96c4-4687-85a6-9ed49d0868ed"
+    },
+    {
+      "type": "route",
+      "uuid": "7cd3fca2-679c-49f5-8566-02f26606b4f2"
+    },
+    {
+      "type": "route",
+      "uuid": "96800477-3e2b-4bee-8903-d6546577d797"
+    },
+    {
+      "type": "route",
+      "uuid": "79e330fc-6f9d-4955-8645-36be1be798d0"
+    },
+    {
+      "type": "route",
+      "uuid": "70a497e1-2808-4718-81f5-68aa28d1d382"
+    },
+    {
+      "type": "route",
+      "uuid": "cd5c421f-0b44-4e95-8018-15f669dd6e0e"
+    },
+    {
+      "type": "route",
+      "uuid": "42df95c4-82b7-43c9-82b4-f376609a74ac"
+    },
+    {
+      "type": "route",
+      "uuid": "9cefbab9-fb4c-4f46-88e5-9264359ccfdb"
+    },
+    {
+      "type": "route",
+      "uuid": "d063ab50-3f1c-4bc6-8864-f8f274235556"
+    },
+    {
+      "type": "route",
+      "uuid": "7fff2edc-4b62-469a-86e7-68c3883e6dba"
+    },
+    {
+      "type": "route",
+      "uuid": "161a8b52-19be-457b-869b-9b0b5ba2e9be"
+    },
+    {
+      "type": "route",
+      "uuid": "b56a6b77-2965-4b98-8396-ff1e9fc6e773"
+    }
+  ],
+  "proxyMode": false,
+  "proxyHost": "",
+  "proxyRemovePrefix": false,
+  "tlsOptions": {
+    "enabled": false,
+    "type": "CERT",
+    "pfxPath": "",
+    "certPath": "",
+    "keyPath": "",
+    "caPath": "",
+    "passphrase": ""
+  },
+  "cors": true,
+  "headers": [
+    {
+      "key": "Content-Type",
+      "value": "application/json"
+    },
+    {
+      "key": "X-Mock-Lab",
+      "value": "orangebrew"
+    }
+  ],
+  "proxyReqHeaders": [],
+  "proxyResHeaders": [],
+  "data": [
+    {
+      "uuid": "a8a21cab-f7e8-4389-8222-13c372c8fae2",
+      "id": "heaterSchema",
+      "name": "heaterSchema",
+      "documentation": "JSON Schema для учебной валидации запросов.",
+      "value": "{\n  \"type\": \"object\",\n  \"required\": [\n    \"value\"\n  ],\n  \"properties\": {\n    \"value\": {\n      \"type\": \"integer\",\n      \"minimum\": 0,\n      \"maximum\": 100\n    }\n  }\n}"
+    },
+    {
+      "uuid": "d23fd85c-197d-46e9-8299-b53f5bd2316b",
+      "id": "pumpSchema",
+      "name": "pumpSchema",
+      "documentation": "JSON Schema для учебной валидации запросов.",
+      "value": "{\n  \"type\": \"object\",\n  \"required\": [\n    \"value\"\n  ],\n  \"properties\": {\n    \"value\": {\n      \"type\": \"boolean\"\n    }\n  }\n}"
+    }
+  ],
+  "callbacks": []
+}

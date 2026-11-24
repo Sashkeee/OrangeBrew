@@ -1,0 +1,33 @@
+# Merge with docker-compose.test.yml; Kafka/Elastic overlays remain compatible.
+services:
+  backend-test:
+    image: orangebrew-backend-simulator:local
+    build: ./backend
+    environment:
+      CONNECTION_TYPE: wifi
+
+  equipment-simulator:
+    build: ./tools/equipment-simulator
+    environment:
+      SIMULATOR_BACKEND_WS_URL: ws://backend-test:3001/ws
+      SIMULATOR_HOST: 0.0.0.0
+      SIMULATOR_PORT: "4010"
+      SIMULATOR_API_TOKEN: ${SIMULATOR_API_TOKEN:?Set SIMULATOR_API_TOKEN to at least 16 characters}
+      SIMULATOR_STATE_FILE: /app/.local/credentials.json
+    ports:
+      - "127.0.0.1:4010:4010"
+    volumes:
+      - simulator-state:/app/.local
+    depends_on:
+      - backend-test
+    labels:
+      orangebrew_collect: "true"
+      orangebrew_env: test
+      orangebrew_service: equipment-simulator
+    logging:
+      driver: json-file
+      options: {max-size: "10m", max-file: "3"}
+    restart: unless-stopped
+
+volumes:
+  simulator-state:

@@ -1,0 +1,4 @@
+[
+  { "id": "sim-esp32-1", "name": "Virtual boiler", "speed": 1 },
+  { "id": "sim-esp32-2", "name": "Second virtual ESP32", "speed": 1 }
+]

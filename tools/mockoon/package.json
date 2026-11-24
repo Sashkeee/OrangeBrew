@@ -1,0 +1,17 @@
+{
+  "name": "orangebrew-mockoon-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Учебный Mockoon API для OrangeBrew",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node build-lab.mjs",
+    "start": "mockoon-cli start --data orangebrew-lab.json --hostname 127.0.0.1 --disable-admin-api --disable-log-to-file",
+    "validate": "mockoon-cli validate --data orangebrew-lab.json",
+    "smoke": "node smoke.mjs"
+  },
+  "devDependencies": {
+    "@mockoon/cli": "9.10.0"
+  }
+}

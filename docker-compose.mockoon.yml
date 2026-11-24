@@ -1,0 +1,10 @@
+# Standalone learning lab. No connection to OrangeBrew/Kafka or real hardware.
+services:
+  mockoon-lab:
+    image: mockoon/cli:9.10.0
+    command: ["--data", "/data/orangebrew-lab.json", "--hostname", "0.0.0.0", "--disable-admin-api", "--disable-log-to-file"]
+    ports:
+      - "127.0.0.1:4011:4011"
+    volumes:
+      - ./tools/mockoon/orangebrew-lab.json:/data/orangebrew-lab.json:ro
+    restart: "no"

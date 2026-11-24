@@ -1,0 +1,50 @@
+name: simulator-validate
+on:
+  push:
+    branches: ['codex/equipment-simulator']
+    paths:
+      - 'tools/**'
+      - 'backend/**'
+      - 'docker-compose.simulator.yml'
+      - 'docker-compose.mockoon.yml'
+      - '.github/workflows/simulator-validate.yml'
+  pull_request:
+    paths:
+      - 'tools/**'
+      - 'backend/**'
+      - 'docker-compose.simulator.yml'
+      - 'docker-compose.mockoon.yml'
+      - '.github/workflows/simulator-validate.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  simulator:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: |
+            backend/package-lock.json
+            tools/equipment-simulator/package-lock.json
+            tools/mockoon/package-lock.json
+      - run: npm --prefix backend ci
+      - run: npm --prefix tools/equipment-simulator ci
+      - run: npm --prefix tools/equipment-simulator test
+      - run: npm --prefix tools/equipment-simulator run smoke
+      - run: npm --prefix tools/mockoon ci
+      - run: npm --prefix tools/mockoon run validate
+      - run: npm --prefix tools/mockoon run smoke
+      - name: Validate Compose configuration
+        env:
+          JWT_SECRET: synthetic-ci-jwt-secret
+          SIMULATOR_API_TOKEN: synthetic-ci-simulator-token
+        run: |
+          docker compose -f docker-compose.test.yml -f docker-compose.simulator.yml config --quiet
+          docker compose -f docker-compose.test.yml -f docker-compose.kafka.yml -f docker-compose.simulator.yml config --quiet
+          docker compose -f docker-compose.mockoon.yml config --quiet
+      - run: git diff --check
