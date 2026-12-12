@@ -1,15 +1,15 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion as Motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { MashingIcon, FermentationIcon, DistillationIcon, RectificationIcon } from '../components/Icons';
-import { Settings, Shield, Database, LogOut, User, BookOpen } from 'lucide-react';
+import { Shield, Database, BookOpen } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
-import { useNavigate } from 'react-router-dom';
+import { useAppearance } from '../contexts/appearance';
 import { API_BASE } from '../utils/constants';
 
 const Home = () => {
-  const { user, logout } = useAuth();
-  const navigate = useNavigate();
+  const { user } = useAuth();
+  const { modern } = useAppearance();
 
   const menuItems = [
     { title: 'Пивоварение', icon: <MashingIcon size={32} />, path: '/brewing', color: 'var(--primary-color)' },
@@ -17,11 +17,6 @@ const Home = () => {
     { title: 'Дистилляция', icon: <DistillationIcon size={32} />, path: '/distillation', color: '#03a9f4' },
     { title: 'Ректификация', icon: <RectificationIcon size={32} />, path: '/rectification', color: '#e91e63' },
   ];
-
-  const handleLogout = () => {
-    logout();
-    navigate('/login');
-  };
 
   return (
     <div className="home-container" style={{
@@ -33,21 +28,15 @@ const Home = () => {
       padding: '2rem',
       position: 'relative'
     }}>
-      {/* Top-right toolbar */}
-      <div style={{
-        position: 'absolute',
-        top: '1.5rem',
-        right: '1.5rem',
-        display: 'flex',
-        alignItems: 'center',
-        gap: '1rem',
-      }}>
-        <span style={{ color: 'var(--text-secondary)', fontSize: '0.85rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-          <User size={15} />
-          {user?.username}
-        </span>
-        {user?.role === 'admin' && (
-          <>
+      {user?.role === 'admin' && (
+        <div className="ob-home__tools" style={{
+          position: 'absolute',
+          top: '1.5rem',
+          right: '1.5rem',
+          display: 'flex',
+          alignItems: 'center',
+          gap: '1rem',
+        }}>
             <Link
               to="/trainer"
               title="SQL Trainer"
@@ -77,56 +66,31 @@ const Home = () => {
             >
               <BookOpen size={20} />
             </a>
-          </>
-        )}
-        <Link
-          to="/settings"
-          title="Настройки"
-          style={{ color: 'var(--text-secondary)', display: 'flex', opacity: 0.8, transition: 'opacity 0.2s' }}
-          onMouseEnter={e => e.currentTarget.style.opacity = '1'}
-          onMouseLeave={e => e.currentTarget.style.opacity = '0.8'}
+        </div>
+      )}
+      {!modern && (
+        <Motion.div
+          className="ob-home__brand"
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
+          style={{ marginBottom: '2rem' }}
         >
-          <Settings size={20} />
-        </Link>
-        <button
-          onClick={handleLogout}
-          title="Выйти"
-          style={{
-            background: 'none',
-            border: 'none',
-            color: 'var(--text-secondary)',
-            cursor: 'pointer',
-            display: 'flex',
-            padding: 0,
-            opacity: 0.8,
-            transition: 'opacity 0.2s',
-          }}
-          onMouseEnter={e => e.currentTarget.style.opacity = '1'}
-          onMouseLeave={e => e.currentTarget.style.opacity = '0.8'}
-        >
-          <LogOut size={20} />
-        </button>
-      </div>
-      <motion.div
-        initial={{ opacity: 0, scale: 0.8 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.8, ease: "easeOut" }}
-        style={{ marginBottom: '2rem' }}
-      >
-        <img
-          src="/orangebrew_logo_1771368271600.png"
-          alt="OrangeBrew Logo"
-          className="responsive-logo"
-          style={{
-            width: '100%',
-            maxWidth: '300px',
-            height: 'auto',
-            filter: 'drop-shadow(0 0 20px rgba(255, 152, 0, 0.4))'
-          }}
-        />
-      </motion.div>
+          <img
+            src="/orangebrew_logo_1771368271600.png"
+            alt="OrangeBrew Logo"
+            className="responsive-logo"
+            style={{
+              width: '100%',
+              maxWidth: '300px',
+              height: 'auto',
+              filter: 'drop-shadow(0 0 20px rgba(255, 152, 0, 0.4))'
+            }}
+          />
+        </Motion.div>
+      )}
 
-      <div className="menu-grid" style={{
+      <nav className="menu-grid" aria-label="Разделы OrangeBrew" style={{
         display: 'grid',
         gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
         gap: '1.5rem',
@@ -134,7 +98,7 @@ const Home = () => {
         maxWidth: '1000px'
       }}>
         {menuItems.map((item, index) => (
-          <motion.div
+          <Motion.div
             key={item.path}
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -145,7 +109,8 @@ const Home = () => {
               style={{ textDecoration: 'none' }}
               aria-label={`Перейти в раздел ${item.title}`}
             >
-              <div className="industrial-panel glow-orange" style={{
+              <div className="industrial-panel glow-orange ob-home__tile" style={{
+                '--ob-tile-accent': item.color,
                 padding: '1.5rem',
                 display: 'flex',
                 flexDirection: 'column',
@@ -176,9 +141,9 @@ const Home = () => {
                 }}>{item.title}</span>
               </div>
             </Link>
-          </motion.div>
+          </Motion.div>
         ))}
-      </div>
+      </nav>
     </div>
   );
 };

@@ -27,6 +27,8 @@ import Register from './pages/Register';
 import DevicePairing from './pages/DevicePairing';
 import AdminPanel from './pages/AdminPanel';
 import SqlTrainer from './pages/SqlTrainer';
+import { DesignHeader } from './components/DesignHeader';
+import { AppearanceProvider } from './contexts/AppearanceProvider';
 
 // Redirect to /login if not authenticated
 const PrivateRoute = ({ children }) => {
@@ -51,6 +53,7 @@ const AdminRoute = ({ children }) => {
 function AppRoutes() {
   return (
     <div className="app-container">
+      <DesignHeader />
       <Routes>
         <Route path="/login"    element={<PublicRoute><Login /></PublicRoute>} />
         <Route path="/register" element={<PublicRoute><Register /></PublicRoute>} />
@@ -81,8 +84,10 @@ function AppRoutes() {
               <Route path="/branding" element={<LogoShowcase />} />
             </Routes>
             {/* Common overlays — rendered inside auth boundary */}
-            <ConnectionIndicator />
-            <ActiveProcessIndicator />
+            <div className="ob-indicators">
+              <ActiveProcessIndicator />
+              <ConnectionIndicator />
+            </div>
           </PrivateRoute>
         } />
       </Routes>
@@ -94,7 +99,9 @@ function App() {
   return (
     <Router>
       <AuthProvider>
-        <AppRoutes />
+        <AppearanceProvider>
+          <AppRoutes />
+        </AppearanceProvider>
       </AuthProvider>
     </Router>
   );

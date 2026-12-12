@@ -6,13 +6,15 @@ import {
     ArrowLeft, Settings as SettingsIcon, Cpu, Thermometer, Sliders,
     Wifi, Bell, Shield, Palette, Info, Save, RotateCcw,
     ChevronDown, ChevronRight, CheckCircle, AlertTriangle,
-    Usb, Radio, Bot, Eye, Moon, Sun, Globe, Gauge,
+    Usb, Radio, Bot, Eye, Moon, Sun, Globe, Gauge, LayoutTemplate,
     Zap, Droplets, Timer, Database, Download, Upload, Trash2, Users
 } from 'lucide-react';
 import { settingsApi, sensorsApi } from '../api/client.js';
 import PidTuningPanel from '../components/PidTuningPanel';
 import UsersSettings from '../components/UsersSettings';
 import DeviceManagement from '../components/DeviceManagement';
+import { AppearanceMenu } from '../components/AppearanceMenu';
+import { useAppearance } from '../contexts/appearance';
 
 
 // ── Reusable sub-components (outside SettingsPage to keep stable React identity) ──
@@ -51,7 +53,7 @@ const SelectField = ({ value, onChange, width = '160px', children }) => (
 );
 
 const SettingRow = ({ label, description, children }) => (
-    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0.8rem 0', borderBottom: '1px solid rgba(255,255,255,0.04)', gap: '1rem' }}>
+    <div className="setting-row" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0.8rem 0', borderBottom: '1px solid rgba(255,255,255,0.04)', gap: '1rem' }}>
         <div style={{ flex: 1 }}>
             <div style={{ fontSize: '0.9rem' }}>{label}</div>
             {description && <div style={{ fontSize: '0.7rem', color: 'var(--text-secondary)', marginTop: '0.15rem' }}>{description}</div>}
@@ -160,6 +162,7 @@ const SECTIONS = [
 
 const SettingsPage = () => {
     const navigate = useNavigate();
+    const { modern, toggleDesign } = useAppearance();
     const { connected: wsConnected, rawSensors } = useSensors();
     const [settings, setSettings] = useState(DEFAULT_SETTINGS);
     const [activeSection, setActiveSection] = useState('hardware');
@@ -369,7 +372,7 @@ const SettingsPage = () => {
             case 'hardware':
                 return (
                     <div>
-                        <div style={{ marginBottom: '2rem' }}>
+                        <div className="settings-devices" style={{ marginBottom: '2rem' }}>
                             <DeviceManagement />
                         </div>
 
@@ -435,7 +438,7 @@ const SettingsPage = () => {
                                                 : '✗ Нет соединения с сервером — запустите бэкенд'}
                                     </span>
                                 </div>
-                                <div style={{ fontSize: '0.65rem', color: '#555', marginTop: '0.5rem' }}>
+                                <div className="settings-note" style={{ fontSize: '0.65rem', color: '#555', marginTop: '0.5rem' }}>
                                     Статус отображает WebSocket-соединение браузера с сервером OrangeBrew, а не с ESP-контроллерами. Подключённые ESP-устройства показаны выше в разделе «Обнаруженные контроллеры».
                                 </div>
                             </div>
@@ -447,7 +450,7 @@ const SettingsPage = () => {
                 return (
                     <div>
                         {/* Header */}
-                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.2rem' }}>
+                        <div className="settings-sensor-toolbar" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.2rem' }}>
                             <div>
                                 <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
                                     Датчики DS18B20 на шине OneWire. Дайте каждому имя и цвет для отображения на графиках.
@@ -486,7 +489,7 @@ const SettingsPage = () => {
                             }}>
                                 <Thermometer size={32} color="#555" style={{ marginBottom: '0.8rem' }} />
                                 <div>Датчики не обнаружены</div>
-                                <div style={{ fontSize: '0.75rem', marginTop: '0.3rem', color: '#555' }}>
+                                <div className="settings-note" style={{ fontSize: '0.75rem', marginTop: '0.3rem', color: '#555' }}>
                                     Подключите ESP32 с датчиками DS18B20 — они появятся автоматически
                                 </div>
                             </div>
@@ -507,6 +510,7 @@ const SettingsPage = () => {
                                 }}>
                                     {/* Row header */}
                                     <button
+                                        className="settings-sensor-heading"
                                         onClick={() => setExpandedSensors(p => ({ ...p, [sensor.address]: !p[sensor.address] }))}
                                         style={{
                                             width: '100%', display: 'flex', alignItems: 'center', gap: '0.8rem',
@@ -531,7 +535,7 @@ const SettingsPage = () => {
                                             flex: 1, fontWeight: 'bold', fontSize: '0.85rem',
                                             opacity: sensor.enabled !== false ? 1 : 0.4,
                                         }}>
-                                            {sensor.name || <span style={{ color: '#666' }}>Без имени</span>}
+                                            {sensor.name || <span className="settings-note" style={{ color: '#666' }}>Без имени</span>}
                                         </span>
                                         {/* Temp */}
                                         {sensor.temp != null && (
@@ -540,7 +544,7 @@ const SettingsPage = () => {
                                             </span>
                                         )}
                                         {/* Status badge */}
-                                        <span style={{
+                                        <span className={isOnline ? undefined : 'settings-note'} style={{
                                             fontSize: '0.65rem', padding: '0.1rem 0.4rem', borderRadius: '4px',
                                             background: isOnline ? 'rgba(76,175,80,0.15)' : 'rgba(100,100,100,0.15)',
                                             border: `1px solid ${isOnline ? '#4caf50' : '#555'}`,
@@ -549,7 +553,7 @@ const SettingsPage = () => {
                                             {isOnline ? 'онлайн' : 'офлайн'}
                                         </span>
                                         {/* Address */}
-                                        <span style={{ fontSize: '0.65rem', color: '#555', fontFamily: 'var(--font-mono)' }}>
+                                        <span className="settings-note" style={{ fontSize: '0.65rem', color: '#555', fontFamily: 'var(--font-mono)' }}>
                                             {sensor.address}
                                         </span>
                                         {expanded ? <ChevronDown size={14} color="#666" /> : <ChevronRight size={14} color="#555" />}
@@ -562,7 +566,7 @@ const SettingsPage = () => {
                                                 initial={{ height: 0 }} animate={{ height: 'auto' }} exit={{ height: 0 }}
                                                 style={{ overflow: 'hidden' }}
                                             >
-                                                <div style={{
+                                                <div className="settings-sensor-fields" style={{
                                                     padding: '1rem', background: 'rgba(0,0,0,0.25)',
                                                     display: 'grid', gridTemplateColumns: '2fr 1fr 1fr', gap: '0.8rem',
                                                     alignItems: 'end',
@@ -607,7 +611,7 @@ const SettingsPage = () => {
                                                         />
                                                     </div>
                                                 </div>
-                                                <div style={{
+                                                <div className="settings-sensor-fields" style={{
                                                     padding: '0 1rem 0.8rem', background: 'rgba(0,0,0,0.25)',
                                                     display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.8rem',
                                                     alignItems: 'end',
@@ -627,13 +631,13 @@ const SettingsPage = () => {
                                                             <option value="ambient" disabled={discoveredSensors.some(s => s.role === 'ambient' && s.address !== sensor.address)}>Комната</option>
                                                         </SelectField>
                                                     </div>
-                                                    <div style={{ fontSize: '0.7rem', color: '#555', paddingBottom: '0.3rem' }}>
+                                                    <div className="settings-note" style={{ fontSize: '0.7rem', color: '#555', paddingBottom: '0.3rem' }}>
                                                         {sensor.deviceId && (
                                                             <span>Устройство: <span style={{ fontFamily: 'var(--font-mono)', color: '#888' }}>{sensor.deviceId}</span></span>
                                                         )}
                                                     </div>
                                                 </div>
-                                                <div style={{ padding: '0.4rem 1rem 0.7rem', background: 'rgba(0,0,0,0.25)', fontSize: '0.7rem', color: '#555' }}>
+                                                <div className="settings-note" style={{ padding: '0.4rem 1rem 0.7rem', background: 'rgba(0,0,0,0.25)', fontSize: '0.7rem', color: '#555' }}>
                                                     Адрес 1-Wire: <span style={{ fontFamily: 'var(--font-mono)', color: '#888' }}>{sensor.address}</span>
                                                 </div>
                                             </motion.div>
@@ -654,7 +658,7 @@ const SettingsPage = () => {
                 return (
                     <div>
                         <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', marginBottom: '1rem' }}>Настройки PID-регулятора для управления нагревом</div>
-                        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '1rem', marginBottom: '1rem' }}>
+                        <div className="settings-card-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '1rem', marginBottom: '1rem' }}>
                             {[
                                 { key: 'kp', label: 'Kp', desc: 'Пропорциональный', color: '#f44336' },
                                 { key: 'ki', label: 'Ki', desc: 'Интегральный', color: '#4caf50' },
@@ -863,6 +867,13 @@ const SettingsPage = () => {
             case 'ui':
                 return (
                     <div>
+                        <div className="ob-design-actions">
+                            <button className="ob-design-toggle" type="button" aria-pressed={modern} onClick={toggleDesign}>
+                                <LayoutTemplate size={17} aria-hidden="true" />
+                                Новый дизайн
+                            </button>
+                            {modern && <AppearanceMenu />}
+                        </div>
                         <SettingRow label="Тема оформления">
                             <div style={{ display: 'flex', gap: '0.3rem' }}>
                                 {[
@@ -919,7 +930,7 @@ const SettingsPage = () => {
                     <div>
                         <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', marginBottom: '1.5rem' }}>Управление данными приложения</div>
 
-                        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginBottom: '1.5rem' }}>
+                        <div className="settings-card-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginBottom: '1.5rem' }}>
                             <button onClick={handleExport}
                                 style={{
                                     padding: '1.2rem', borderRadius: '8px', border: '1px dashed #4caf50', background: 'rgba(76,175,80,0.05)',
@@ -965,10 +976,10 @@ const SettingsPage = () => {
                                 OrangeBrew
                             </h2>
                             <div style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', marginTop: '0.3rem' }}>Система автоматизации пивоварения и дистилляции</div>
-                            <div className="text-mono" style={{ color: '#666', fontSize: '0.8rem', marginTop: '0.5rem' }}>v0.1.0-alpha</div>
+                            <div className="text-mono settings-note" style={{ color: '#666', fontSize: '0.8rem', marginTop: '0.5rem' }}>v0.1.0-alpha</div>
                         </div>
 
-                        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '0.5rem', margin: '1.5rem 0' }}>
+                        <div className="settings-card-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '0.5rem', margin: '1.5rem 0' }}>
                             {[
                                 { label: 'Фронтенд', value: 'React + Vite' },
                                 { label: 'Бэкенд', value: 'Node.js (план)' },
@@ -978,7 +989,7 @@ const SettingsPage = () => {
                                 { label: 'Уведомления', value: 'Telegram' },
                             ].map((item, i) => (
                                 <div key={i} style={{ padding: '0.6rem', background: 'rgba(255,255,255,0.02)', borderRadius: '6px', border: '1px solid #333', textAlign: 'center' }}>
-                                    <div style={{ fontSize: '0.6rem', color: 'var(--text-secondary)', letterSpacing: '0.05em' }}>{item.label}</div>
+                                    <div className="settings-note" style={{ fontSize: '0.6rem', color: 'var(--text-secondary)', letterSpacing: '0.05em' }}>{item.label}</div>
                                     <div style={{ fontSize: '0.8rem', marginTop: '0.2rem', fontWeight: 'bold' }}>{item.value}</div>
                                 </div>
                             ))}
@@ -1000,7 +1011,7 @@ const SettingsPage = () => {
     };
 
     return (
-        <div style={{ padding: '2rem', maxWidth: '1200px', margin: '0 auto' }}>
+        <div className="settings-page" style={{ padding: '2rem', maxWidth: '1200px', margin: '0 auto' }}>
             {/* Header */}
             <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
@@ -1035,13 +1046,13 @@ const SettingsPage = () => {
             </header>
 
             {/* 2-column: sidebar + content */}
-            <div style={{ display: 'grid', gridTemplateColumns: '240px 1fr', gap: '1.5rem', alignItems: 'start' }}>
+            <div className="settings-layout" style={{ display: 'grid', gridTemplateColumns: '240px 1fr', gap: '1.5rem', alignItems: 'start' }}>
                 {/* Sidebar */}
-                <nav className="industrial-panel" style={{ padding: '0.5rem', position: 'sticky', top: '1rem' }}>
+                <nav className="industrial-panel settings-nav" style={{ padding: '0.5rem', position: 'sticky', top: '1rem' }}>
                     {SECTIONS.map(s => {
                         const isActive = activeSection === s.id;
                         return (
-                            <button key={s.id} onClick={() => setActiveSection(s.id)}
+                            <button key={s.id} aria-pressed={isActive} onClick={() => setActiveSection(s.id)}
                                 style={{
                                     width: '100%', display: 'flex', alignItems: 'center', gap: '0.7rem', padding: '0.7rem 0.8rem',
                                     background: isActive ? `${s.color}15` : 'transparent', border: 'none',
@@ -1057,7 +1068,7 @@ const SettingsPage = () => {
                 </nav>
 
                 {/* Content */}
-                <div className="industrial-panel" style={{ padding: '1.5rem', minHeight: '500px' }}>
+                <div className="industrial-panel settings-section" style={{ padding: '1.5rem', minHeight: '500px' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.7rem', marginBottom: '1.5rem', paddingBottom: '1rem', borderBottom: '1px solid #333' }}>
                         {(() => { const s = SECTIONS.find(s => s.id === activeSection); return s ? <s.icon size={20} color={s.color} /> : null; })()}
                         <h2 style={{ margin: 0, fontSize: '1.2rem' }}>{SECTIONS.find(s => s.id === activeSection)?.label}</h2>

@@ -15,7 +15,7 @@ const Brewing = () => {
     ];
 
     return (
-        <div style={{ padding: '2rem 1rem', maxWidth: '1200px', margin: '0 auto' }}>
+        <div className="ob-brewing" style={{ padding: '2rem 1rem', maxWidth: '1200px', margin: '0 auto' }}>
             <header style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '3rem' }}>
                 <button
                     onClick={() => navigate('/')}
@@ -36,7 +36,7 @@ const Brewing = () => {
                 <h1 style={{ margin: 0, fontSize: '2rem', color: 'var(--primary-color)' }}>Пивоварение</h1>
             </header>
 
-            <div style={{
+            <div className="ob-brewing__grid" style={{
                 display: 'grid',
                 gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
                 gap: '2rem'
@@ -53,7 +53,7 @@ const Brewing = () => {
                             style={{ textDecoration: 'none' }}
                             aria-label={`Раздел: ${option.title}. ${option.description}`}
                         >
-                            <div className="industrial-panel" style={{
+                            <div className="industrial-panel ob-brewing__tile" style={{
                                 padding: '2.5rem 1.5rem',
                                 display: 'flex',
                                 flexDirection: 'column',

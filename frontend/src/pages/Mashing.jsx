@@ -306,7 +306,7 @@ const Mashing = () => {
     }, [chartData]);
 
     return (
-        <div className="page-container" style={{ maxWidth: '1200px' }}>
+        <div className="page-container mashing-page" style={{ maxWidth: '1200px' }}>
             {/* Error Notification */}
             <AnimatePresence>
                 {uiError && (

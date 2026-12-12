@@ -35,6 +35,12 @@
     font-size: 1.8rem;
 }
 
+:is(.ob-brewing, .recipe-list, .mashing-page) h1 {
+    caret-color: transparent;
+    cursor: default;
+    user-select: none;
+}
+
 .page-title__icon {
     vertical-align: middle;
     margin-right: 0.5rem;

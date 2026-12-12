@@ -122,7 +122,7 @@ const RecipeList = () => {
     };
 
     return (
-        <div style={{ padding: '2rem 1rem', maxWidth: '1000px', margin: '0 auto' }}>
+        <div className="brew-catalog recipe-list" style={{ padding: '2rem 1rem', maxWidth: '1000px', margin: '0 auto' }}>
 
             {showBeerXmlImport && (
                 <BeerXmlImportModal
@@ -146,7 +146,7 @@ const RecipeList = () => {
                 </button>
                 <h1 style={{ margin: 0, fontSize: '1.8rem', color: 'var(--primary-color)', flex: 1 }}>Выбор рецепта</h1>
 
-                <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+                <div className="catalog-actions" style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
                     <button
                         onClick={() => navigate('/brewing/library')}
                         title="Библиотека публичных рецептов"
@@ -226,6 +226,7 @@ const RecipeList = () => {
                     </button>
                     <button
                         onClick={() => navigate('/brewing/recipes/new')}
+                        className="catalog-primary"
                         style={{
                             background: 'rgba(255,152,0,0.1)',
                             border: '1px solid var(--primary-color)',
@@ -281,14 +282,14 @@ const RecipeList = () => {
                 </div>
             )}
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+            <div className="recipe-cards" style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                 {recipes.map((recipe, index) => (
                     <motion.div
                         key={recipe.id}
                         initial={{ opacity: 0, y: 10 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: index * 0.05 }}
-                        className="industrial-panel"
+                        className="industrial-panel recipe-card"
                         onClick={() => handleSelectRecipe(recipe)}
                         style={{
                             padding: '1.2rem 1.5rem',
@@ -303,7 +304,7 @@ const RecipeList = () => {
                         onMouseEnter={(e) => e.currentTarget.style.background = 'var(--surface-lighter)'}
                         onMouseLeave={(e) => e.currentTarget.style.background = 'var(--surface-color)'}
                     >
-                        <div style={{ flex: '1 1 300px' }}>
+                        <div className="recipe-card-content" style={{ flex: '1 1 300px' }}>
                             <h3 style={{ margin: '0 0 0.5rem 0', fontSize: '1.2rem' }}>{recipe.name}</h3>
                             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem 1.5rem', color: 'var(--text-secondary)', fontSize: '0.9rem' }}>
                                 {recipe.style && (
@@ -326,7 +327,7 @@ const RecipeList = () => {
                                 )}
                             </div>
                         </div>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                        <div className="recipe-card-actions" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                             <button
                                 onClick={(e) => { e.stopPropagation(); navigate(`/brewing/recipes/${recipe.id}`); }}
                                 aria-label="Детали рецепта"
@@ -357,7 +358,15 @@ const RecipeList = () => {
                             >
                                 ✕
                             </button>
-                            <ArrowLeft size={24} style={{ transform: 'rotate(180deg)', color: 'var(--primary-color)' }} aria-hidden="true" />
+                            <button
+                                type="button"
+                                className="recipe-select"
+                                aria-label={`Выбрать рецепт ${recipe.name}`}
+                                onClick={(e) => { e.stopPropagation(); handleSelectRecipe(recipe); }}
+                                style={{ background: 'none', border: 0, padding: 0, display: 'flex', color: 'var(--primary-color)' }}
+                            >
+                                <ArrowLeft size={24} style={{ transform: 'rotate(180deg)' }} aria-hidden="true" />
+                            </button>
                         </div>
                     </motion.div>
                 ))}
