@@ -1,0 +1,25 @@
+# Paths are relative to the first Compose file in .local/runtime.
+services:
+  aqa-notifications:
+    profiles: [aqa]
+    build: ../../tools/aqa-notifications
+    image: orangebrew-aqa-notifications:local
+    environment:
+      KAFKA_BROKER: kafka:9092
+      DB_PATH: /data/notifications.db
+      NODE_OPTIONS: --max-old-space-size=64
+    ports:
+      - "127.0.0.1:4020:4020"
+    volumes:
+      - ../aqa-data:/data
+    networks: [default, observability]
+    mem_limit: 128m
+    logging:
+      driver: json-file
+      options: { max-size: "2m", max-file: "2" }
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:4020/health"]
+      interval: 5s
+      timeout: 2s
+      retries: 5
+    restart: unless-stopped

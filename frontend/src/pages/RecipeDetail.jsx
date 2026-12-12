@@ -111,7 +111,7 @@ const RecipeDetail = () => {
 
     if (error || !recipe) {
         return (
-            <div style={{ padding: '2rem 1rem', maxWidth: '900px', margin: '0 auto' }}>
+            <div className="brew-catalog recipe-detail" style={{ padding: '2rem 1rem', maxWidth: '900px', margin: '0 auto' }}>
                 <div className="industrial-panel" style={{ padding: '2rem', display: 'flex', gap: '1rem', color: 'var(--accent-red)', alignItems: 'center' }}>
                     <AlertTriangle size={28} />
                     <div>
@@ -144,7 +144,7 @@ const RecipeDetail = () => {
         n === 1 ? 'комментарий' : n < 5 ? 'комментария' : 'комментариев';
 
     return (
-        <div style={{ padding: '2rem 1rem', maxWidth: '900px', margin: '0 auto' }}>
+        <div className="brew-catalog recipe-detail" style={{ padding: '2rem 1rem', maxWidth: '900px', margin: '0 auto' }}>
 
             {/* ── Header ───────────────────────────────────── */}
             <header style={{ display: 'flex', alignItems: 'flex-start', gap: '1rem', marginBottom: '1.5rem', flexWrap: 'wrap' }}>
@@ -156,7 +156,7 @@ const RecipeDetail = () => {
                     <h1 style={{ margin: 0, fontSize: '1.8rem', color: 'var(--primary-color)', wordBreak: 'break-word' }}>{recipe.name}</h1>
                     {recipe.style && <div style={{ color: 'var(--text-secondary)', marginTop: '0.25rem' }}>{recipe.style}</div>}
                 </div>
-                <div style={{ display: 'flex', gap: '0.5rem', flexShrink: 0, flexWrap: 'wrap' }}>
+                <div className="catalog-actions" style={{ display: 'flex', gap: '0.5rem', flexShrink: 0, flexWrap: 'wrap' }}>
                     <button onClick={handlePublish} disabled={publishing}
                         title={isPublic ? 'Снять с публикации' : 'Опубликовать в библиотеке'}
                         style={{ padding: '0.5rem 0.75rem', background: isPublic ? 'rgba(76,175,80,0.15)' : 'rgba(255,255,255,0.05)', border: `1px solid ${isPublic ? '#4caf50' : '#555'}`, color: isPublic ? '#4caf50' : 'var(--text-secondary)', borderRadius: '4px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.82rem' }}>
@@ -172,7 +172,7 @@ const RecipeDetail = () => {
 
             {/* ── Stats ────────────────────────────────────── */}
             {stats.length > 0 && (
-                <div className="industrial-panel" style={{ ...sectionStyle, display: 'flex', flexWrap: 'wrap', gap: '1rem' }}>
+                <div className="industrial-panel recipe-metrics" style={{ ...sectionStyle, display: 'flex', flexWrap: 'wrap', gap: '1rem' }}>
                     {stats.map(({ v, l }) => (
                         <div key={l} style={{ textAlign: 'center', flex: '1 1 80px' }}>
                             <div style={{ fontSize: '1.35rem', fontWeight: 'bold', color: 'var(--primary-color)', fontFamily: 'monospace' }}>{v}</div>
@@ -188,7 +188,7 @@ const RecipeDetail = () => {
                     <h3 style={{ margin: '0 0 0.9rem', color: '#ff9800', fontSize: '1rem' }}>Температурные паузы</h3>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
                         {recipe.mash_steps.map((step, i) => (
-                            <div key={i} style={rowStyle}>
+                            <div key={i} className="recipe-detail-row" style={rowStyle}>
                                 <span>{step.name || `Пауза ${i + 1}`}</span>
                                 <span style={monoStyle}>{step.temp}°C · {step.duration} мин</span>
                             </div>
@@ -203,7 +203,7 @@ const RecipeDetail = () => {
                     <h3 style={{ margin: '0 0 0.9rem', color: '#4caf50', fontSize: '1rem' }}>Ингредиенты</h3>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
                         {recipe.ingredients.map((ing, i) => (
-                            <div key={i} style={rowStyle}>
+                            <div key={i} className="recipe-detail-row" style={rowStyle}>
                                 <span>{ing.name}</span>
                                 <span style={monoStyle}>{ing.amount} {ing.unit}</span>
                             </div>
@@ -218,7 +218,7 @@ const RecipeDetail = () => {
                     <h3 style={{ margin: '0 0 0.9rem', color: '#03a9f4', fontSize: '1rem' }}>Хмель</h3>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
                         {recipe.hop_additions.map((hop, i) => (
-                            <div key={i} style={rowStyle}>
+                            <div key={i} className="recipe-detail-row" style={rowStyle}>
                                 <span>{hop.name}</span>
                                 <span style={monoStyle}>{hop.amount} г · {hop.time} мин</span>
                             </div>
@@ -242,7 +242,7 @@ const RecipeDetail = () => {
             </button>
 
             {/* ── Likes ────────────────────────────────────── */}
-            <div className="industrial-panel" style={{ ...sectionStyle, display: 'flex', alignItems: 'center', gap: '1rem' }}>
+            <div className="industrial-panel recipe-detail-social" style={{ ...sectionStyle, display: 'flex', alignItems: 'center', gap: '1rem' }}>
                 <button onClick={toggleLike}
                     style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', background: isLiked ? 'rgba(244,67,54,0.12)' : 'none', border: `1px solid ${isLiked ? '#f44336' : '#444'}`, color: isLiked ? '#f44336' : 'var(--text-secondary)', padding: '0.5rem 1rem', borderRadius: '4px', cursor: 'pointer', transition: 'all 0.15s' }}>
                     <Heart size={17} fill={isLiked ? '#f44336' : 'none'} strokeWidth={2} />

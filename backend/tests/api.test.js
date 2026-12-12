@@ -6,6 +6,7 @@ import { addDefaultAdminIfNoneExists } from '../db/seedAuth.js';
 import { join } from 'path';
 import { existsSync, unlinkSync } from 'fs';
 
+import authRouter from '../routes/auth.js';
 import recipesRouter from '../routes/recipes.js';
 import sessionsRouter from '../routes/sessions.js';
 import sensorsRouter, { updateSensorReadings } from '../routes/sensors.js';
@@ -28,6 +29,7 @@ function createApp() {
     });
 
     app.get('/api/health', (req, res) => res.json({ status: 'ok' }));
+    app.use('/api/auth', authRouter);
     app.use('/api/recipes', recipesRouter);
     app.use('/api/sessions', sessionsRouter);
     app.use('/api/sensors', sensorsRouter);
@@ -77,6 +79,29 @@ describe('GET /api/health', () => {
         expect(res.status).toBe(200);
         const data = await res.json();
         expect(data.status).toBe('ok');
+    });
+});
+
+describe('POST /api/auth/register', () => {
+    const body = { email: 'registration@example.com', password: 'securePass123', consent: true };
+
+    it.each([
+        '   ', ' Brewer', 'Bre wer', 'Brewer ', 'Brewer\n', 'Bre\u00a0wer',
+        '1Brewer', '_Brewer', 'Bre-wer', 'Пивовар42', 'Br\u0435wer',
+        'Ab', 'A'.repeat(33), 123, { length: 3 },
+    ])('rejects invalid username %j', async (username) => {
+        const res = await api('/api/auth/register', { method: 'POST', body: { ...body, username } });
+
+        expect(res.status).toBe(400);
+        expect(await res.json()).toEqual({ error: expect.stringContaining('Логин') });
+    });
+
+    it('registers a username with Latin letters and digits', async () => {
+        const username = 'Brewer42';
+        const res = await api('/api/auth/register', { method: 'POST', body: { ...body, username } });
+
+        expect(res.status).toBe(201);
+        expect(await res.json()).toMatchObject({ user: { username } });
     });
 });
 

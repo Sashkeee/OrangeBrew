@@ -1,27 +1,19 @@
-import React, { useState, useEffect } from 'react';
+import React, { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, Clock, Calendar, Plus, X, Save, Play, Loader, AlertTriangle, Trash2, Beaker, Thermometer } from 'lucide-react';
 import { recipesApi, sessionsApi } from '../api/client.js';
-import { DEFAULT_HOPS, DEFAULT_MALTS, DEFAULT_YEASTS, getIngredientsFromStorage } from '../utils/ingredients';
+import HopScheduleFeedback from '../components/HopScheduleFeedback.jsx';
+import {
+    INGREDIENT_DICTIONARY_KEYS, RECIPE_INGREDIENT_TYPES, changeRecipeIngredient,
+    getHopSchedule, getRecipeIngredientDictionary,
+} from '../utils/recipeIngredients.js';
 
 const RecipeConstructor = () => {
     const navigate = useNavigate();
     const [saving, setSaving] = useState(false);
-
-
-
-    // Load ingredients from Dictionary for dropdowns
-    const [dictionary, setDictionary] = useState({ malt: [], hop: [], yeast: [] });
-
-    useEffect(() => {
-        const custom = getIngredientsFromStorage();
-        setDictionary({
-            malt: [...DEFAULT_MALTS, ...custom.malt],
-            hop: [...DEFAULT_HOPS, ...custom.hop],
-            yeast: [...DEFAULT_YEASTS, ...custom.yeast]
-        });
-    }, []);
+    const [dictionary] = useState(getRecipeIngredientDictionary);
+    const nextRowId = useRef(0);
 
     const [recipe, setRecipe] = useState({
         name: '',
@@ -39,6 +31,7 @@ const RecipeConstructor = () => {
         ingredients: [],
         hop_additions: [],
     });
+    const hopSchedule = getHopSchedule(recipe.ingredients, recipe.hop_additions);
 
     const addStep = () => {
         const newStep = {
@@ -66,7 +59,7 @@ const RecipeConstructor = () => {
     const addIngredient = () => {
         setRecipe({
             ...recipe,
-            ingredients: [...recipe.ingredients, { id: Date.now().toString(), name: '', amount: '', unit: 'кг', type: 'Солод' }]
+            ingredients: [...recipe.ingredients, { id: String(++nextRowId.current), name: '', amount: '', unit: 'кг', type: 'Солод' }]
         });
     };
 
@@ -75,28 +68,14 @@ const RecipeConstructor = () => {
     const updateIngredient = (id, field, value) => {
         setRecipe({
             ...recipe,
-            ingredients: recipe.ingredients.map(i => {
-                if (i.id === id) {
-                    const updated = { ...i, [field]: value };
-
-                    // Auto-update unit for Water (placeholder handles the rest)
-                    if (field === 'type' && value === 'Вода') {
-                        updated.unit = 'л';
-                    } else if (field === 'type' && value !== 'Вода' && i.unit === 'л') {
-                        updated.unit = 'кг';
-                    }
-
-                    return updated;
-                }
-                return i;
-            })
+            ingredients: recipe.ingredients.map(i => i.id === id ? changeRecipeIngredient(i, field, value) : i)
         });
     };
 
     const addHop = () => {
         setRecipe({
             ...recipe,
-            hop_additions: [...recipe.hop_additions, { id: Date.now().toString(), name: '', amount: 10, time: 10 }]
+            hop_additions: [...recipe.hop_additions, { id: String(++nextRowId.current), name: '', amount: '', time: 10 }]
         });
     };
     const removeHop = (id) => setRecipe({ ...recipe, hop_additions: recipe.hop_additions.filter(i => i.id !== id) });
@@ -115,6 +94,10 @@ const RecipeConstructor = () => {
                 alert(`Ошибка: Температура паузы #${i + 2} (${recipe.mash_steps[i + 1].temp}°C) должна быть выше температуры паузы #${i + 1} (${recipe.mash_steps[i].temp}°C).`);
                 return false;
             }
+        }
+        if (hopSchedule.errors.length > 0) {
+            alert(hopSchedule.errors.join('\n'));
+            return false;
         }
         return true;
     };
@@ -212,14 +195,14 @@ const RecipeConstructor = () => {
         marginBottom: '0.8rem'
     };
 
-    const ingredientTypes = ['Солод', 'Хмель', 'Дрожжи', 'Вода', 'Добавка'];
 
     return (
-        <div style={{ padding: '2rem 1rem', maxWidth: '800px', margin: '0 auto', color: '#fff' }}>
+        <div className="brew-catalog recipe-constructor" style={{ padding: '2rem 1rem', maxWidth: '800px', margin: '0 auto', color: '#fff' }}>
 
             <header style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '3rem' }}>
                 <button
                     onClick={() => navigate('/brewing')}
+                    aria-label="Назад к пивоварению"
                     style={{ background: 'transparent', border: 'none', color: TEXT_MUTED, cursor: 'pointer', padding: 0 }}
                 >
                     <ArrowLeft size={24} />
@@ -229,7 +212,7 @@ const RecipeConstructor = () => {
                 </h1>
             </header>
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '3.5rem' }}>
+            <div className="recipe-form-sections" style={{ display: 'flex', flexDirection: 'column', gap: '3.5rem' }}>
 
                 {/* ─── Basic Info ───────────────── */}
                 <section>
@@ -237,7 +220,7 @@ const RecipeConstructor = () => {
                         <Beaker size={18} /> Основная информация
                     </h3>
 
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.5rem' }}>
+                    <div className="recipe-info-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.5rem' }}>
                         <div>
                             <label style={s_label}>Название рецепта *</label>
                             <input
@@ -298,7 +281,7 @@ const RecipeConstructor = () => {
 
                     <div>
                         {recipe.mash_steps.map((step, idx) => (
-                            <div key={step.id} style={{ ...s_row, gridTemplateColumns: 'minmax(150px, 2fr) 110px 110px 40px' }}>
+                            <div key={step.id} className="recipe-form-row" style={{ ...s_row, gridTemplateColumns: 'minmax(150px, 2fr) 110px 110px 40px' }}>
                                 <input
                                     type="text"
                                     value={step.name}
@@ -342,35 +325,33 @@ const RecipeConstructor = () => {
                 {/* ─── Ingredients ───────────────── */}
                 <section>
                     <h3 style={s_header}>
-                        <Plus size={18} /> Ингредиенты
+                        Ингредиенты
                     </h3>
 
                     <div>
                         {recipe.ingredients.length === 0 && (
-                            <div style={{ color: TEXT_MUTED, fontSize: '0.9rem', marginBottom: '1rem' }}>
+                            <div style={{ color: TEXT_MUTED, fontSize: '0.9rem', marginBottom: '1rem', cursor: 'default', userSelect: 'none', caretColor: 'transparent' }}>
                                 Ингредиенты пока не добавлены
                             </div>
                         )}
                         {recipe.ingredients.map((ing) => (
-                            <div key={ing.id} style={{ ...s_row, gridTemplateColumns: '130px minmax(180px, 1fr) 90px 70px 40px' }}>
+                            <div key={ing.id} className="recipe-form-row recipe-form-ingredient" style={{ ...s_row, gridTemplateColumns: '130px minmax(180px, 1fr) 90px 70px 40px' }}>
                                 <select
                                     value={ing.type}
                                     onChange={(e) => updateIngredient(ing.id, 'type', e.target.value)}
                                     style={s_input}
                                 >
-                                    {ingredientTypes.map(t => <option key={t} value={t}>{t}</option>)}
+                                    {RECIPE_INGREDIENT_TYPES.map(t => <option key={t} value={t}>{t}</option>)}
                                 </select>
 
-                                {['Солод', 'Хмель', 'Дрожжи'].includes(ing.type) ? (
+                                {INGREDIENT_DICTIONARY_KEYS[ing.type] ? (
                                     <select
                                         value={ing.name}
                                         onChange={(e) => updateIngredient(ing.id, 'name', e.target.value)}
                                         style={s_input}
                                     >
                                         <option value="">Выберите...</option>
-                                        {dictionary.malt.map(m => <option key={m.id} value={m.name}>{m.name}</option>)}
-                                        {ing.type === 'Хмель' && dictionary.hop.map(h => <option key={h.id} value={h.name}>{h.name}</option>)}
-                                        {ing.type === 'Дрожжи' && dictionary.yeast.map(y => <option key={y.id} value={y.name}>{y.name}</option>)}
+                                        {dictionary[INGREDIENT_DICTIONARY_KEYS[ing.type]].map(i => <option key={i.id} value={i.name}>{i.name}</option>)}
                                     </select>
                                 ) : (
                                     <input
@@ -417,27 +398,28 @@ const RecipeConstructor = () => {
 
                     <div>
                         {recipe.hop_additions.length === 0 && (
-                            <div style={{ color: TEXT_MUTED, fontSize: '0.9rem', marginBottom: '1rem' }}>
+                            <div style={{ color: TEXT_MUTED, fontSize: '0.9rem', marginBottom: '1rem', cursor: 'default', userSelect: 'none', caretColor: 'transparent' }}>
                                 График внесения хмеля пуст
                             </div>
                         )}
                         {recipe.hop_additions.map((hop) => (
-                            <div key={hop.id} style={{ ...s_row, gridTemplateColumns: 'minmax(200px, 1fr) 110px 130px 40px' }}>
+                            <div key={hop.id} className="recipe-form-row" style={{ ...s_row, gridTemplateColumns: 'minmax(200px, 1fr) 110px 130px 40px' }}>
                                 <select
-                                    value={hop.name}
+                                    value={hopSchedule.planned.has(hop.name) ? hop.name : ''}
                                     onChange={(e) => updateHop(hop.id, 'name', e.target.value)}
                                     style={s_input}
                                 >
                                     <option value="">Выберите сорт...</option>
-                                    {dictionary.hop.map(h => <option key={h.id} value={h.name}>{h.name}</option>)}
-                                    <option value="Custom">Другой...</option>
+                                    {Array.from(hopSchedule.planned.keys(), name => <option key={name} value={name}>{name}</option>)}
                                 </select>
 
                                 <div style={{ position: 'relative' }}>
                                     <input
                                         type="number"
+                                        min="0"
+                                        step="any"
                                         value={hop.amount}
-                                        onChange={(e) => updateHop(hop.id, 'amount', parseFloat(e.target.value) || 0)}
+                                        onChange={(e) => updateHop(hop.id, 'amount', e.target.value === '' ? '' : e.target.valueAsNumber)}
                                         style={{ ...s_input, paddingRight: '2rem' }}
                                     />
                                     <span style={{ position: 'absolute', right: '12px', top: '50%', transform: 'translateY(-50%)', color: TEXT_MUTED, fontSize: '0.85rem' }}>г.</span>
@@ -459,15 +441,16 @@ const RecipeConstructor = () => {
                                 </button>
                             </div>
                         ))}
-                        <button onClick={addHop} style={s_addBtn}>
+                        <button onClick={addHop} disabled={hopSchedule.planned.size === 0} style={s_addBtn}>
                             <Plus size={16} /> Внести хмель
                         </button>
+                        <HopScheduleFeedback {...hopSchedule} />
                     </div>
                 </section>
             </div>
 
             {/* ─── Footer Action Bar ──────────────────── */}
-            <div style={{ display: 'flex', gap: '1rem', marginTop: '4rem', paddingTop: '2rem', borderTop: '1px solid rgba(255,255,255,0.05)' }}>
+            <div className="recipe-save-actions" style={{ display: 'flex', gap: '1rem', marginTop: '4rem', paddingTop: '2rem', borderTop: '1px solid rgba(255,255,255,0.05)' }}>
                 <button
                     onClick={() => navigate('/brewing')}
                     style={{ padding: '0.9rem 1.5rem', background: 'rgba(244, 67, 54, 0.1)', color: DANGER_RED, border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: '500', fontSize: '1rem' }}

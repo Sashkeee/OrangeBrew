@@ -125,6 +125,7 @@ const Distillation = () => {
                                 ТЭН <Zap size={12} color="var(--primary-color)" />
                             </div>
                             <input type="range" min={0} max={100} value={heaterPower}
+                                aria-label="Мощность ТЭН"
                                 className="control-slider" style={{ accentColor: 'var(--primary-color)' }}
                                 onChange={e => setHeater(parseInt(e.target.value))}
                                 disabled={!isStarted} />
@@ -136,6 +137,7 @@ const Distillation = () => {
                                 ОХЛАЖДЕНИЕ <Droplets size={12} color="var(--accent-blue)" />
                             </div>
                             <input type="range" min={0} max={100} value={coolingPower}
+                                aria-label="Мощность охлаждения"
                                 className="control-slider" style={{ accentColor: 'var(--accent-blue)' }}
                                 onChange={e => setCooler(parseInt(e.target.value))}
                                 disabled={!isStarted} />

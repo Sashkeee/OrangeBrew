@@ -1,0 +1,213 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="88 84 464 464" role="img" aria-labelledby="logo-title logo-description">
+  <title id="logo-title">OrangeBrew — Кованый графит</title>
+  <desc id="logo-description">Дольки апельсина и чешуйки хмеля в ступенчатой оправе из графитового металла с медными дорожками и четырьмя микросхемами.</desc>
+  <defs>
+    <linearGradient id="graphite" x1=".08" y1=".02" x2=".84" y2=".96">
+      <stop stop-color="#59656c"/>
+      <stop offset=".18" stop-color="#343d43"/>
+      <stop offset=".25" stop-color="#505b63"/>
+      <stop offset=".34" stop-color="#222a30"/>
+      <stop offset=".58" stop-color="#13191d"/>
+      <stop offset=".76" stop-color="#2a3237"/>
+      <stop offset="1" stop-color="#101518"/>
+    </linearGradient>
+    <linearGradient id="silhouette-bevel" x1="183" y1="147" x2="416" y2="519" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f1f1e7"/>
+      <stop offset=".15" stop-color="#7f8c94"/>
+      <stop offset=".24" stop-color="#38444d"/>
+      <stop offset=".37" stop-color="#bcc9cd"/>
+      <stop offset=".445" stop-color="#e0e8e5"/>
+      <stop offset=".5" stop-color="#788791"/>
+      <stop offset=".65" stop-color="#2e3b43"/>
+      <stop offset=".82" stop-color="#809098"/>
+      <stop offset=".87" stop-color="#b3bdbe"/>
+      <stop offset="1" stop-color="#373f45"/>
+    </linearGradient>
+    <linearGradient id="board" x1=".18" y1=".04" x2=".8" y2=".96">
+      <stop stop-color="#2f393d"/>
+      <stop offset=".21" stop-color="#242b2e"/>
+      <stop offset=".23" stop-color="#293031"/>
+      <stop offset=".5" stop-color="#191f22"/>
+      <stop offset=".67" stop-color="#13191e"/>
+      <stop offset="1" stop-color="#1e2223"/>
+    </linearGradient>
+    <linearGradient id="copper" x1="201" y1="207" x2="443" y2="477" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#672d1f"/>
+      <stop offset=".155" stop-color="#db8b51"/>
+      <stop offset=".24" stop-color="#ffcc8d"/>
+      <stop offset=".355" stop-color="#a95331"/>
+      <stop offset=".42" stop-color="#6d311f"/>
+      <stop offset=".63" stop-color="#db8550"/>
+      <stop offset=".725" stop-color="#ffe0a8"/>
+      <stop offset=".79" stop-color="#b36039"/>
+      <stop offset=".9" stop-color="#803c27"/>
+      <stop offset="1" stop-color="#d18458"/>
+    </linearGradient>
+    <linearGradient id="copper-glint" x1="263" y1="190" x2="387" y2="508" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffe1a9"/>
+      <stop offset=".27" stop-color="#ffc080"/>
+      <stop offset=".48" stop-color="#c07549"/>
+      <stop offset=".67" stop-color="#ffe4b5"/>
+      <stop offset=".86" stop-color="#d39064"/>
+      <stop offset="1" stop-color="#ffc69b"/>
+    </linearGradient>
+    <linearGradient id="etch" x1="226" y1="215" x2="430" y2="487" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#e9bb8d"/>
+      <stop offset=".27" stop-color="#faaf74"/>
+      <stop offset=".54" stop-color="#d48a62"/>
+      <stop offset=".76" stop-color="#e8ab81"/>
+      <stop offset="1" stop-color="#a45d3d"/>
+    </linearGradient>
+    <linearGradient id="package" x1=".07" y1=".07" x2=".92" y2=".94">
+      <stop stop-color="#76838b"/>
+      <stop offset=".24" stop-color="#4c5862"/>
+      <stop offset=".27" stop-color="#39444d"/>
+      <stop offset=".74" stop-color="#20282f"/>
+      <stop offset="1" stop-color="#13191f"/>
+    </linearGradient>
+    <linearGradient id="pin-finish" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#fee2b5"/>
+      <stop offset=".35" stop-color="#efbb86"/>
+      <stop offset=".6" stop-color="#9c6754"/>
+      <stop offset="1" stop-color="#e6bd95"/>
+    </linearGradient>
+    <pattern id="brushing" width="41" height="8" patternTransform="rotate(-17)" patternUnits="userSpaceOnUse">
+      <path d="M0 .6H27M7 2.9h34M0 5.2h18m11 0h12M10 7h13" fill="none" stroke="#c5d9e2" stroke-opacity=".18" stroke-width=".63"/>
+      <path d="M1 1.6h16M21 4h16M4 6.6h17" fill="none" stroke="#0b1217" stroke-opacity=".49" stroke-width=".7"/>
+    </pattern>
+    <path id="housing" d="M311 185C313 155 323 126 349 106Q351 104 354 108L361 116Q363 120 359 123C341 138 331 163 328 185C392 187 445 221 469 295L455 297C482 347 471 398 444 439Q431 432 422 425C412 454 394 484 374 496L364 482C354 503 334 523 319 534C297 516 282 499 272 483L263 497C236 482 215 451 211 428L196 440C171 402 160 355 169 309C182 246 229 194 311 185Z"/>
+    <path id="leaf" d="M205 111C248 97 295 123 304 172C283 151 256 133 231 126C253 141 278 157 295 177C251 189 215 157 205 111Z"/>
+    <path id="tip" d="M292 431C307 432 332 432 344 441C366 469 347 499 319 518C294 501 273 472 285 445Z"/>
+    <path id="left-scale" d="M222 404C240 392 256 377 276 356C291 395 293 448 264 480C243 466 226 438 222 404Z"/>
+    <path id="right-scale" d="M348 355C362 374 385 401 413 418C409 441 394 464 375 480C348 452 335 411 348 355Z"/>
+    <path id="center-scale" d="M272 366C286 382 298 394 311 402C331 384 340 371 353 352C360 401 350 436 314 467C289 448 271 422 266 393Z"/>
+    <path id="right-shoulder" d="M369 265C386 281 408 292 440 294C460 331 460 378 441 421C408 399 380 373 357 334C368 309 371 287 369 265Z"/>
+    <path id="center-leaf" d="M357 271C368 313 350 354 311 395C296 385 284 374 277 360C307 334 338 306 357 271Z"/>
+    <path id="right-leaf" d="M362 204C402 216 433 242 450 281C420 281 389 268 371 246C367 228 363 216 354 203Z"/>
+    <path id="top-leaf" d="M318 200C339 195 355 207 361 227C375 268 350 306 319 328C320 287 319 247 318 200Z"/>
+    <path id="citrus" d="M311 198C255 199 216 227 195 270C174 311 174 364 199 420C232 398 267 372 302 337C310 329 313 320 313 307Z"/>
+    <g id="integrated-circuit">
+      <path d="M-12-14v-4h-2v-4m8 8v-8m6 8v-8m6 8v-8m6 8v-4h2v-4M-12 14v4h-2v4m8-8v8m6-8v8m6-8v8m6-8v4h2v4M-14-11h-4v-2h-4m8 7h-8m8 6h-8m8 6h-8m8 5h-4v2h-4M14-11h4v-2h4m-8 7h8m-8 6h8m-8 6h8m-8 5h4v2h4" fill="none" stroke="url(#pin-finish)" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M-14-16h28l2 2v28l-2 2h-28l-2-2v-28z" fill="#293036" stroke="#0c1115" stroke-width="2"/>
+      <path d="M-13.8-14.7h27.6l.9.9v27.6l-.9.9h-27.6l-.9-.9v-27.6z" fill="url(#package)" stroke="#7f8c8f" stroke-width=".9"/>
+      <path d="M-13.4 12.9v-25l1.2-1.2h25.4" fill="none" stroke="#b5c5cc" stroke-width="1.15" opacity=".76"/>
+      <path d="M13-11.5v23.8l-1 1h-24.3" fill="none" stroke="#101419" stroke-width="1.5"/>
+      <circle cx="-9.8" cy="-9.8" r="1.48" fill="#c2c8bf"/>
+      <path d="M-7.3 3.2h13.4m-13.4 2.7h9.2m-9.2 2.7h5m2.6 0h3.9" fill="none" stroke="#909d9d" stroke-width=".74" opacity=".65"/>
+    </g>
+  </defs>
+
+  <g id="metal-housing" stroke-linejoin="round">
+    <use href="#housing" fill="url(#graphite)" stroke="#080d12" stroke-width="5.6"/>
+    <use href="#housing" fill="url(#brushing)" stroke="#465159" stroke-width="3.6"/>
+    <use href="#housing" fill="none" stroke="url(#silhouette-bevel)" stroke-width="2.45"/>
+    <path d="M175 294C192 240 236 203 292 193M332 189C388 197 436 226 457 278M462 315C475 353 464 399 444 432M415 426C407 451 392 476 376 489M360 477C349 497 334 514 319 527C303 515 290 502 280 488M258 487C239 475 220 447 218 428M196 431C178 400 170 370 171 341M321 183C325 159 337 135 353 119" fill="none" stroke="#0a1014" stroke-width="4.7" stroke-linecap="round" opacity=".83"/>
+    <path d="M173 294C190 241 234 201 291 191M332 191C384 197 433 225 455 276M464 314C475 352 466 396 446 426M415 429C407 450 394 476 378 487M359 476C348 496 333 511 319 524C305 514 294 503 283 490M255 486C239 475 222 451 219 433M198 429C180 397 174 363 175 343M322 182C326 158 338 135 354 119" fill="none" stroke="url(#silhouette-bevel)" stroke-width="1.15" stroke-linecap="round" opacity=".88"/>
+    <path d="M178 274C188 251 210 228 229 216M360 118Q361 119 358 122C342 135 333 157 329 172M434 240C447 254 457 272 463 290M467 351C467 380 458 407 445 426M344 508L320 528L309 518M225 443C234 463 247 477 257 483" fill="none" stroke="#dde5e4" stroke-width=".9" stroke-linecap="round" opacity=".56"/>
+    <use href="#leaf" fill="url(#graphite)" stroke="#0b1117" stroke-width="2.65"/>
+    <use href="#leaf" fill="url(#brushing)" stroke="url(#silhouette-bevel)" stroke-width="1.95"/>
+    <path d="M208 114C246 106 282 127 297 160M211 121C227 160 258 178 280 177M232 127C258 137 281 156 299 170" fill="none" stroke="#a6b7be" stroke-width="1.05" stroke-linecap="round" opacity=".75"/>
+    <path d="M233 130C254 144 275 161 293 176" fill="none" stroke="#cd8e6b" stroke-width="1.3" stroke-linecap="round"/>
+  </g>
+
+  <g id="layered-hop-scales" fill="url(#board)" stroke-linejoin="round">
+    <g id="lower-scales">
+      <use href="#tip" stroke="#633019" stroke-width="8"/>
+      <use href="#tip" stroke="url(#copper)" stroke-width="5.6"/>
+      <use href="#tip" fill="none" stroke="url(#copper-glint)" stroke-width="1.45"/>
+      <use href="#left-scale" stroke="#64301a" stroke-width="7.6"/>
+      <use href="#left-scale" stroke="url(#copper)" stroke-width="5.5"/>
+      <use href="#left-scale" fill="none" stroke="url(#copper-glint)" stroke-width="1.45"/>
+      <use href="#right-scale" stroke="#64301a" stroke-width="7.2"/>
+      <use href="#right-scale" stroke="url(#copper)" stroke-width="5.1"/>
+      <use href="#right-scale" fill="none" stroke="url(#copper-glint)" stroke-width="1.35"/>
+      <use href="#center-scale" stroke="#6f3419" stroke-width="8.3"/>
+      <use href="#center-scale" stroke="url(#copper)" stroke-width="5.8"/>
+      <use href="#center-scale" fill="none" stroke="url(#copper-glint)" stroke-width="1.55"/>
+    </g>
+    <use href="#right-shoulder" stroke="#673319" stroke-width="8.5"/>
+    <use href="#right-shoulder" stroke="url(#copper)" stroke-width="6"/>
+    <use href="#right-shoulder" fill="none" stroke="url(#copper-glint)" stroke-width="1.7"/>
+    <use href="#center-leaf" stroke="#653219" stroke-width="8.4"/>
+    <use href="#center-leaf" stroke="url(#copper)" stroke-width="6.35"/>
+    <use href="#center-leaf" fill="none" stroke="url(#copper-glint)" stroke-width="1.75"/>
+    <use href="#right-leaf" stroke="#71361d" stroke-width="7.7"/>
+    <use href="#right-leaf" stroke="url(#copper)" stroke-width="5"/>
+    <use href="#right-leaf" fill="none" stroke="url(#copper-glint)" stroke-width="1.2"/>
+    <use href="#top-leaf" stroke="#6f3318" stroke-width="8.4"/>
+    <use href="#top-leaf" stroke="url(#copper)" stroke-width="5.7"/>
+    <use href="#top-leaf" fill="none" stroke="url(#copper-glint)" stroke-width="1.4"/>
+  </g>
+
+  <g id="orange-segments" stroke-linejoin="round">
+    <use href="#citrus" fill="url(#copper)" stroke="#783918" stroke-width="5"/>
+    <use href="#citrus" fill="none" stroke="url(#copper-glint)" stroke-width="1.8"/>
+    <path d="M303 209C277 210 250 223 234 241Q229 246 235 253L295 314Q303 323 303 311ZM219 257C208 271 199 294 196 315Q194 325 204 325H284Q293 325 288 318L231 257Q225 251 219 257ZM191 347C192 367 198 389 206 402Q208 407 214 402L286 344Q295 336 286 336H199Q190 336 191 347Z" fill="url(#board)" stroke="#8f4c35" stroke-width="2.5"/>
+    <path d="M181 328C184 278 221 227 265 211M199 415C237 392 274 361 300 334M302 216v91M206 329h80" fill="none" stroke="#ffd4a6" stroke-width=".82" stroke-linecap="round" opacity=".8"/>
+  </g>
+
+  <g id="etching" fill="none" stroke="url(#etch)" stroke-linecap="round" stroke-linejoin="round">
+    <g id="citrus-upper-board" stroke-width="1.42">
+      <path d="M269 244l-6-6h-7m11 12h-12l-7-7m22 14h-10m16-15v-9l4-4v-5m2 20v-9m4 12h5l4-4v-22m-12 36h8l5 5v10m-18-10v8l7 6v9m-15-25v7l7 6v12m10-32h7m-3-21h2"/>
+      <circle cx="256" cy="238" r="2.4"/><circle cx="248" cy="243" r="2.2"/><circle cx="260" cy="257" r="2.2"/>
+      <circle cx="280" cy="224" r="2.5"/><circle cx="295" cy="221" r="2.3"/><circle cx="296" cy="272" r="2.1"/>
+      <circle cx="285" cy="285" r="2.1"/><circle cx="277" cy="285" r="2.2"/>
+    </g>
+    <g id="citrus-middle-board" stroke-width="1.38">
+      <path d="M219 288h-7l-8-6m16 11h-9l-5-5m13 10h-13m12 5h-9l-7-4m17 14h-12m22-31v-9l-8-8m13 18v-9l-4-4m9 14v-8m-3 31v8h16m-22-7v12h12m3-20h9l9 9m-16-15h8l18 18m-25-23h12l8 7m-20 24 6 3m14-17 7 6m-73-6h10"/>
+      <circle cx="221" cy="265" r="2.35"/><circle cx="230" cy="270" r="2"/><circle cx="201" cy="299" r="2.15"/>
+      <circle cx="207" cy="313" r="2.5"/><circle cx="252" cy="315" r="2.15"/><circle cx="262" cy="309" r="1.9"/>
+      <circle cx="273" cy="312" r="1.9"/><circle cx="280" cy="311" r="1.55"/>
+    </g>
+    <g id="citrus-lower-board" stroke-width="1.43">
+      <path d="M201 347h16l4 4v6m-20 7h16m-11 13 7-7h7m-10 21 13-11v-5m9-18v-9l4-4h10m-12 15h12l14-12h12m-38 17h16l11-10m-26 16h14m-28-24h-8m20 26v6"/>
+      <circle cx="201" cy="347" r="2.55"/><circle cx="201" cy="364" r="2.3"/><circle cx="206" cy="377" r="2.15"/>
+      <circle cx="210" cy="391" r="2.35"/><circle cx="246" cy="344" r="2.1"/><circle cx="272" cy="347" r="2.35"/>
+      <circle cx="262" cy="354" r="2"/><circle cx="233" cy="378" r="1.85"/>
+    </g>
+    <g id="upper-leaf-boards" stroke-width="1.48">
+      <path d="M325 212v41m13-31v40l-13 13m23-36v34l-14 18m9-68 4 5m-15 4v19m-7 42 5-7M374 220l18 13 27 22m-40-21 16 12 19 21h15m-31-17 14 13m-28-23 4 11m11 4 10 11"/>
+      <circle cx="325" cy="253" r="2.3"/><circle cx="325" cy="275" r="2.25"/><circle cx="348" cy="239" r="2.5"/>
+      <circle cx="334" cy="291" r="2.35"/><circle cx="419" cy="255" r="2.55"/><circle cx="429" cy="267" r="2.35"/>
+      <circle cx="388" cy="251" r="2.5"/><circle cx="399" cy="255" r="2.15"/>
+    </g>
+    <g id="right-shoulder-board" stroke-width="1.44">
+      <path d="M389 324v-15l-8-8v-17m14 40v-16l-6-6v-15m12 37v-17l-5-5v-12m11 34v-18l-4-5v-8m10 31v-17l-3-4v-7m9 33h9l9-8v-21m-16 35h10l9-8v-18m-18 31h17l5 5v29m-23-29h14l5 5v37m-19-37h8l5 5v42m-16-40v14l10 9v26m-15-50v18l7 6v23m-13-42v13l-5 5v12m0-29v10l-5 6m-4-41h-14l-5-5m19 10h-13m14 5h-14l-4 4m18 1h-10l-2 3m4-53v14l4 4v11"/>
+      <circle cx="381" cy="284" r="2.05"/><circle cx="389" cy="287" r="1.7"/><circle cx="437" cy="300" r="2.1"/>
+      <circle cx="440" cy="309" r="1.9"/><circle cx="444" cy="374" r="2.2"/><circle cx="419" cy="384" r="2.2"/>
+      <circle cx="404" cy="390" r="1.95"/><circle cx="369" cy="323" r="2.25"/><circle cx="375" cy="353" r="1.85"/>
+      <circle cx="383" cy="298" r="2.03"/>
+    </g>
+    <g id="central-leaf-board" stroke-width="1.52">
+      <path d="M293 374l4-17 33-29 8-10m-25 65v-18l23-21 9-18m-13 33v-8l12-10m-24 28 8-7m-23 5v11"/>
+      <circle cx="338" cy="318" r="2.45"/><circle cx="332" cy="359" r="2.5"/><circle cx="345" cy="326" r="2.4"/>
+      <circle cx="328" cy="362" r="1.9"/><circle cx="305" cy="378" r="1.9"/>
+    </g>
+    <g id="bottom-boards" stroke-width="1.5">
+      <path d="M231 407l7 11v15l8 11v9m0-56v23l10 11v15m0-52v19l9 10v37m0-71v19l9 13v20m-27 1 6 9v11M281 398v10l8 14 12 11m-11-29 4 9 12 13 9 7m2-26v36m9-39v17l-4 10m17-43v15l-7 7v11m12-37v14l-5 6M367 396v12l-4 6v17m13-28v14l8 9v13m-13-19v15l-5 8v12m17-3 8-10v-18l-9-10v-8m10 13 5 6v18l-10 12M293 463l4 5v11m4-11v12l8 7v9m5-21 6 5v9m8-13v15l-4 5m13-31v17m7-23v12l-4 7"/>
+      <circle cx="246" cy="453" r="2.45"/><circle cx="256" cy="446" r="2.35"/><circle cx="265" cy="460" r="2.15"/>
+      <circle cx="274" cy="441" r="2.55"/><circle cx="253" cy="462" r="1.9"/><circle cx="301" cy="433" r="2.55"/>
+      <circle cx="315" cy="433" r="2.25"/><circle cx="317" cy="443" r="2.55"/><circle cx="322" cy="431" r="2.4"/>
+      <circle cx="332" cy="421" r="2.45"/><circle cx="339" cy="388" r="2.2"/><circle cx="339" cy="404" r="1.9"/>
+      <circle cx="363" cy="431" r="2.25"/><circle cx="384" cy="439" r="2.65"/><circle cx="366" cy="455" r="2.4"/>
+      <circle cx="383" cy="452" r="2.15"/><circle cx="387" cy="455" r="1.8"/><circle cx="297" cy="479" r="2.2"/>
+      <circle cx="309" cy="496" r="2.55"/><circle cx="320" cy="489" r="2.15"/><circle cx="324" cy="496" r="2.05"/>
+      <circle cx="337" cy="482" r="2.45"/><circle cx="340" cy="478" r="1.75"/>
+    </g>
+  </g>
+
+  <g id="stitched-vias" fill="none" stroke="#c68561" stroke-width=".9" opacity=".88">
+    <path d="M208 303h8m-1-29 7 7v5m27-23 6 6h6m-62 82h9m8 29v-5l7-7m108-147v22m48-9 11 8m19 15 9 5m-6 35 3 5v19m18 5 2-2v-14m-6 49v20m-72 33 4-6v-10m-15 26 7-9v-16m-47 67v14m-5-62-6-6-1-5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="208" cy="303" r="1.6"/><circle cx="215" cy="274" r="1.6"/><circle cx="249" cy="263" r="1.6"/><circle cx="261" cy="269" r="1.4"/>
+    <circle cx="199" cy="351" r="1.4"/><circle cx="216" cy="380" r="1.75"/><circle cx="331" cy="221" r="1.8"/><circle cx="331" cy="243" r="1.4"/>
+    <circle cx="379" cy="234" r="1.55"/><circle cx="418" cy="262" r="1.55"/><circle cx="431" cy="311" r="1.65"/><circle cx="427" cy="380" r="1.8"/>
+    <circle cx="356" cy="413" r="1.55"/><circle cx="346" cy="439" r="1.6"/><circle cx="293" cy="433" r="1.55"/><circle cx="304" cy="480" r="1.4"/>
+  </g>
+
+  <g id="chip-packages">
+    <use href="#integrated-circuit" transform="translate(277 250) scale(.57)"/>
+    <use href="#integrated-circuit" transform="translate(232 296) scale(.76)"/>
+    <use href="#integrated-circuit" transform="translate(227 365) scale(.45)"/>
+    <use href="#integrated-circuit" transform="translate(404 340) scale(1.05)"/>
+  </g>
+</svg>

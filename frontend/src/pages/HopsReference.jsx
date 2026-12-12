@@ -31,7 +31,7 @@ export default function HopsReference() {
     );
 
     return (
-        <div style={{ padding: '2rem 1rem', maxWidth: '1200px', margin: '0 auto' }}>
+        <div className="brew-catalog hop-reference" style={{ padding: '2rem 1rem', maxWidth: '1200px', margin: '0 auto' }}>
             <header style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '2rem' }}>
                 <button
                     onClick={() => navigate('/brewing')}
@@ -46,14 +46,15 @@ export default function HopsReference() {
                 </div>
             </header>
 
-            <div className="industrial-panel" style={{ padding: '1.5rem', marginBottom: '2rem' }}>
+            <div className="industrial-panel catalog-filters" style={{ padding: '1.5rem', marginBottom: '2rem' }}>
                 <p style={{ color: 'var(--text-secondary)', marginBottom: '1.5rem' }}>
                     Расширенная таблица популярных сортов хмеля и их аналогов. Используйте поиск, чтобы найти нужный профиль или замену для рецепта.
                 </p>
-                <div style={{ position: 'relative' }}>
+                <div className="catalog-search" style={{ position: 'relative' }}>
                     <Search size={18} style={{ position: 'absolute', left: '1rem', top: '50%', transform: 'translateY(-50%)', color: '#888' }} />
                     <input
                         type="text"
+                        aria-label="Поиск по сортам хмеля"
                         placeholder="Поиск по названию, аналогам или описанию..."
                         value={searchTerm}
                         onChange={e => setSearchTerm(e.target.value)}
@@ -62,7 +63,7 @@ export default function HopsReference() {
                 </div>
             </div>
 
-            <div style={{ overflowX: 'auto', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.05)' }}>
+            <div className="catalog-table" role="region" aria-label="Таблица сортов хмеля" tabIndex={0} style={{ overflowX: 'auto', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.05)' }}>
                 <table style={{ width: '100%', minWidth: '800px', borderCollapse: 'collapse', textAlign: 'left' }}>
                     <thead>
                         <tr style={{ background: 'rgba(76, 175, 80, 0.15)', borderBottom: '1px solid rgba(255,255,255,0.1)' }}>

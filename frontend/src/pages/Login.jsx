@@ -42,7 +42,7 @@ export default function Login() {
     };
 
     return (
-        <div style={{
+        <div className="auth-page" style={{
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -61,7 +61,7 @@ export default function Login() {
                 borderTop: '4px solid var(--accent-orange)'
             }}>
                 <div style={{ textAlign: 'center' }}>
-                    <div style={{
+                    <div className="auth-wordmark" style={{
                         fontSize: '2.2rem',
                         fontWeight: '900',
                         display: 'flex',
@@ -82,7 +82,7 @@ export default function Login() {
                 </div>
 
                 {error && (
-                    <div style={{
+                    <div className="auth-error" role="alert" style={{
                         background: 'rgba(244, 67, 54, 0.1)',
                         border: '1px solid var(--state-error)',
                         padding: '1rem',
@@ -99,8 +99,9 @@ export default function Login() {
 
                 <form onSubmit={handleLogin} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                     <div>
-                        <label style={{ display: 'block', color: 'var(--text-secondary)', marginBottom: '0.3rem', fontSize: '0.9rem' }}>Логин</label>
+                        <label htmlFor="login-username" style={{ display: 'block', color: 'var(--text-secondary)', marginBottom: '0.3rem', fontSize: '0.9rem' }}>Логин</label>
                         <input
+                            id="login-username"
                             type="text"
                             value={username}
                             onChange={(e) => setUsername(e.target.value)}
@@ -116,8 +117,9 @@ export default function Login() {
                         />
                     </div>
                     <div>
-                        <label style={{ display: 'block', color: 'var(--text-secondary)', marginBottom: '0.3rem', fontSize: '0.9rem' }}>Пароль</label>
+                        <label htmlFor="login-password" style={{ display: 'block', color: 'var(--text-secondary)', marginBottom: '0.3rem', fontSize: '0.9rem' }}>Пароль</label>
                         <input
+                            id="login-password"
                             type="password"
                             value={password}
                             onChange={(e) => setPassword(e.target.value)}

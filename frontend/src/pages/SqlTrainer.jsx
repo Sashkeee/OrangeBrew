@@ -81,10 +81,11 @@ export default function SqlTrainer() {
     const totalCount = tasks.length;
 
     return (
-        <div style={{ padding: '1.5rem 1rem', maxWidth: '1200px', margin: '0 auto' }}>
+        <div className="trainer-page" style={{ padding: '1.5rem 1rem', maxWidth: '1200px', margin: '0 auto' }}>
             {/* Header */}
             <header style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1.5rem' }}>
                 <button
+                    aria-label="Back"
                     onClick={() => navigate(-1)}
                     style={{ background: 'none', border: 'none', color: 'var(--primary-color)', cursor: 'pointer', padding: '0.5rem' }}
                 >
@@ -94,12 +95,13 @@ export default function SqlTrainer() {
                     <h1 style={{ margin: 0, fontSize: '1.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                         <Database size={24} /> SQL Trainer
                     </h1>
-                    <span style={{ fontSize: '0.85rem', color: '#888' }}>
+                    <span className="trainer-meta" style={{ fontSize: '0.85rem', color: '#888' }}>
                         {completedCount}/{totalCount} solved
                     </span>
                 </div>
                 <div style={{ display: 'flex', gap: '0.5rem' }}>
                     <button
+                        aria-expanded={showCheatSheet}
                         onClick={() => { setShowCheatSheet(v => !v); if (!showCheatSheet) setShowSchema(false); }}
                         style={{
                             background: showCheatSheet ? 'var(--primary-color)' : 'rgba(255,255,255,0.1)',
@@ -117,6 +119,7 @@ export default function SqlTrainer() {
                         <BookOpen size={16} /> SQL
                     </button>
                     <button
+                        aria-expanded={showSchema}
                         onClick={() => { setShowSchema(v => !v); if (!showSchema) setShowCheatSheet(false); }}
                         style={{
                             background: showSchema ? 'var(--primary-color)' : 'rgba(255,255,255,0.1)',
@@ -159,12 +162,13 @@ export default function SqlTrainer() {
                 }} />
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '300px 1fr', gap: '1.5rem' }}>
+            <div className="trainer-layout" style={{ display: 'grid', gridTemplateColumns: '300px 1fr', gap: '1.5rem' }}>
                 {/* Left sidebar — task list */}
                 <div>
                     {/* Category filter */}
                     <div style={{ marginBottom: '1rem' }}>
                         <select
+                            aria-label="Task category"
                             value={category}
                             onChange={e => setCategory(e.target.value)}
                             style={{
@@ -184,13 +188,14 @@ export default function SqlTrainer() {
                     </div>
 
                     {/* Tasks */}
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', maxHeight: '70vh', overflowY: 'auto' }}>
+                    <div className="trainer-task-list" style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', maxHeight: '70vh', overflowY: 'auto' }}>
                         {filteredTasks.map(task => {
                             const isCompleted = completedTasks.includes(task.id);
                             const isSelected = selectedTask?.id === task.id;
                             return (
                                 <button
                                     key={task.id}
+                                    aria-pressed={isSelected}
                                     onClick={() => selectTask(task)}
                                     style={{
                                         textAlign: 'left',
@@ -222,7 +227,7 @@ export default function SqlTrainer() {
                                             <span style={{ color: DIFFICULTY_COLORS[task.difficulty] }}>
                                                 {DIFFICULTY_LABELS[task.difficulty]}
                                             </span>
-                                            <span style={{ color: '#666' }}>{task.category}</span>
+                                            <span className="trainer-meta" style={{ color: '#666' }}>{task.category}</span>
                                         </div>
                                     </div>
                                 </button>
@@ -236,7 +241,7 @@ export default function SqlTrainer() {
                     {selectedTask ? (
                         <>
                             {/* Task description */}
-                            <div style={{
+                            <div className="trainer-panel" style={{
                                 padding: '1rem',
                                 background: 'rgba(18,18,18,0.8)',
                                 border: '1px solid rgba(255,255,255,0.1)',
@@ -264,6 +269,7 @@ export default function SqlTrainer() {
                                 />
                                 {selectedTask.hint && (
                                     <button
+                                        aria-expanded={showHint}
                                         onClick={() => setShowHint(v => !v)}
                                         style={{
                                             marginTop: '0.5rem',
@@ -298,7 +304,7 @@ export default function SqlTrainer() {
                             </div>
 
                             {/* SQL Editor */}
-                            <div style={{
+                            <div className="trainer-editor" style={{
                                 borderRadius: '8px',
                                 overflow: 'hidden',
                                 border: '1px solid rgba(255,255,255,0.1)',
@@ -324,6 +330,7 @@ export default function SqlTrainer() {
                             {/* Execute button */}
                             <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center', marginBottom: '1rem' }}>
                                 <button
+                                    className="trainer-run"
                                     onClick={executeQuery}
                                     disabled={loading || !userQuery.trim()}
                                     style={{
@@ -342,7 +349,7 @@ export default function SqlTrainer() {
                                 >
                                     <Play size={16} /> {loading ? 'Running...' : 'Run'}
                                 </button>
-                                <span style={{ fontSize: '0.75rem', color: '#666' }}>Ctrl+Enter</span>
+                                <span className="trainer-meta" style={{ fontSize: '0.75rem', color: '#666' }}>Ctrl+Enter</span>
                             </div>
 
                             {/* Error */}
@@ -366,7 +373,7 @@ export default function SqlTrainer() {
                     ) : (
                         /* No task selected — free query mode */
                         <div>
-                            <div style={{
+                            <div className="trainer-panel" style={{
                                 padding: '1rem',
                                 background: 'rgba(18,18,18,0.8)',
                                 border: '1px solid rgba(255,255,255,0.1)',
@@ -376,12 +383,12 @@ export default function SqlTrainer() {
                                 <h3 style={{ margin: '0 0 0.5rem 0', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                                     <Code2 size={18} /> Free Mode
                                 </h3>
-                                <p style={{ margin: 0, color: '#888', fontSize: '0.85rem' }}>
+                                <p className="trainer-meta" style={{ margin: 0, color: '#888', fontSize: '0.85rem' }}>
                                     Select a task from the left, or write any SQL query below to explore the database.
                                 </p>
                             </div>
 
-                            <div style={{
+                            <div className="trainer-editor" style={{
                                 borderRadius: '8px',
                                 overflow: 'hidden',
                                 border: '1px solid rgba(255,255,255,0.1)',
@@ -406,6 +413,7 @@ export default function SqlTrainer() {
 
                             <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center', marginBottom: '1rem' }}>
                                 <button
+                                    className="trainer-run"
                                     onClick={executeQuery}
                                     disabled={loading || !userQuery.trim()}
                                     style={{
@@ -424,7 +432,7 @@ export default function SqlTrainer() {
                                 >
                                     <Play size={16} /> {loading ? 'Running...' : 'Run'}
                                 </button>
-                                <span style={{ fontSize: '0.75rem', color: '#666' }}>Ctrl+Enter</span>
+                                <span className="trainer-meta" style={{ fontSize: '0.75rem', color: '#666' }}>Ctrl+Enter</span>
                             </div>
 
                             {error && (
@@ -553,7 +561,7 @@ const CHEAT_SECTIONS = [
 
 function CheatSheet() {
     return (
-        <div style={{
+        <div className="trainer-panel" style={{
             marginBottom: '1.5rem',
             padding: '1rem',
             background: 'rgba(18,18,18,0.8)',
@@ -563,7 +571,7 @@ function CheatSheet() {
             <h3 style={{ margin: '0 0 0.75rem 0', fontSize: '1rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                 <BookOpen size={16} /> SQL Cheat Sheet
             </h3>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(340px, 1fr))', gap: '0.75rem' }}>
+            <div className="trainer-cheatsheet-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(340px, 1fr))', gap: '0.75rem' }}>
                 {CHEAT_SECTIONS.map(section => (
                     <div key={section.title} style={{
                         border: '1px solid rgba(255,255,255,0.1)',
@@ -580,7 +588,7 @@ function CheatSheet() {
                         </div>
                         {section.items.map((item, i) => (
                             <div key={i} style={{ marginBottom: i < section.items.length - 1 ? '0.5rem' : 0 }}>
-                                <div style={{ fontSize: '0.7rem', color: '#888', marginBottom: '2px' }}>
+                                <div className="trainer-meta" style={{ fontSize: '0.7rem', color: '#888', marginBottom: '2px' }}>
                                     {item.desc}
                                 </div>
                                 <pre style={{
@@ -612,7 +620,7 @@ function SchemaPanel({ schema }) {
     const toggle = (table) => setExpanded(prev => ({ ...prev, [table]: !prev[table] }));
 
     return (
-        <div style={{
+        <div className="trainer-panel" style={{
             marginBottom: '1.5rem',
             padding: '1rem',
             background: 'rgba(18,18,18,0.8)',
@@ -622,7 +630,7 @@ function SchemaPanel({ schema }) {
             <h3 style={{ margin: '0 0 0.75rem 0', fontSize: '1rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                 <Table2 size={16} /> Database Schema
             </h3>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(250px, 1fr))', gap: '0.5rem' }}>
+            <div className="trainer-schema-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(250px, 1fr))', gap: '0.5rem' }}>
                 {schema.map(({ table, columns }) => (
                     <div key={table} style={{
                         border: '1px solid rgba(255,255,255,0.1)',
@@ -630,6 +638,7 @@ function SchemaPanel({ schema }) {
                         overflow: 'hidden',
                     }}>
                         <button
+                            aria-expanded={!!expanded[table]}
                             onClick={() => toggle(table)}
                             style={{
                                 width: '100%',
@@ -648,7 +657,7 @@ function SchemaPanel({ schema }) {
                         >
                             {expanded[table] ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
                             {table}
-                            <span style={{ color: '#666', fontWeight: 400, marginLeft: 'auto' }}>
+                            <span className="trainer-meta" style={{ color: '#666', fontWeight: 400, marginLeft: 'auto' }}>
                                 {columns.length} cols
                             </span>
                         </button>
@@ -666,7 +675,7 @@ function SchemaPanel({ schema }) {
                                         <span style={{ color: col.pk ? '#ff9800' : '#90caf9', minWidth: '100px' }}>
                                             {col.pk ? '* ' : ''}{col.name}
                                         </span>
-                                        <span style={{ color: '#666' }}>{col.type || 'TEXT'}</span>
+                                        <span className="trainer-meta" style={{ color: '#666' }}>{col.type || 'TEXT'}</span>
                                         {col.notnull ? <span style={{ color: '#ef5350', fontSize: '0.7rem' }}>NOT NULL</span> : null}
                                     </div>
                                 ))}
@@ -748,7 +757,7 @@ function ResultPanel({ result }) {
                 </div>
             )}
             {userResult && userResult.length === 0 && !sqlError && (
-                <div style={{ color: '#888', fontSize: '0.85rem', marginBottom: '1rem', fontStyle: 'italic' }}>
+                <div className="trainer-meta" style={{ color: '#888', fontSize: '0.85rem', marginBottom: '1rem', fontStyle: 'italic' }}>
                     Query returned 0 rows.
                 </div>
             )}
@@ -808,7 +817,7 @@ function ResultTable({ rows, highlight }) {
                                     textOverflow: 'ellipsis',
                                     whiteSpace: 'nowrap',
                                 }}>
-                                    {row[k] === null ? <span style={{ color: '#666', fontStyle: 'italic' }}>NULL</span> : String(row[k])}
+                                    {row[k] === null ? <span className="trainer-meta" style={{ color: '#666', fontStyle: 'italic' }}>NULL</span> : String(row[k])}
                                 </td>
                             ))}
                         </tr>

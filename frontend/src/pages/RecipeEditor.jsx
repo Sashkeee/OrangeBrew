@@ -160,7 +160,7 @@ const RecipeEditor = () => {
 
     if (error) {
         return (
-            <div style={{ padding: '2rem 1rem', maxWidth: '800px', margin: '0 auto' }}>
+            <div className="brew-catalog recipe-editor" style={{ padding: '2rem 1rem', maxWidth: '800px', margin: '0 auto' }}>
                 <div className="industrial-panel" style={{ padding: '2rem', display: 'flex', alignItems: 'center', gap: '1rem', color: 'var(--accent-red)' }}>
                     <AlertTriangle size={32} />
                     <div>
@@ -176,7 +176,7 @@ const RecipeEditor = () => {
     }
 
     return (
-        <div style={{ padding: '2rem 1rem', maxWidth: '800px', margin: '0 auto' }}>
+        <div className="brew-catalog recipe-editor" style={{ padding: '2rem 1rem', maxWidth: '800px', margin: '0 auto' }}>
             <header style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '2rem' }}>
                 <button
                     onClick={() => navigate('/brewing/recipes')}
@@ -238,7 +238,7 @@ const RecipeEditor = () => {
 
                 {/* ─── Mash Steps ─────────────────────────── */}
                 <div style={{ marginTop: '0.5rem' }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem', flexWrap: 'wrap', gap: '1rem' }}>
+                    <div className="recipe-editor-section-heading" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem', flexWrap: 'wrap', gap: '1rem' }}>
                         <h3 style={{ margin: 0, color: '#ff9800' }}>🌡 Температурные паузы</h3>
                         <button onClick={addStep} aria-label="Добавить паузу"
                             style={{ background: 'rgba(255,152,0,0.1)', border: '1px dashed var(--primary-color)', color: 'var(--primary-color)', padding: '0.4rem 1rem', borderRadius: '4px', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
@@ -247,7 +247,7 @@ const RecipeEditor = () => {
                     </div>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem' }}>
                         {(recipe.mash_steps || []).map((step) => (
-                            <div key={step.id} style={{ display: 'grid', gridTemplateColumns: '2fr 1fr 1fr 40px', gap: '0.8rem', alignItems: 'center', background: 'rgba(255,255,255,0.03)', padding: '0.8rem', borderRadius: '4px', border: '1px solid #333' }}>
+                            <div key={step.id} className="recipe-form-row" style={{ display: 'grid', gridTemplateColumns: '2fr 1fr 1fr 40px', gap: '0.8rem', alignItems: 'center', background: 'rgba(255,255,255,0.03)', padding: '0.8rem', borderRadius: '4px', border: '1px solid #333' }}>
                                 <input type="text" value={step.name} onChange={(e) => updateStep(step.id, 'name', e.target.value)}
                                     aria-label="Название паузы" style={inlineInputStyle} placeholder="Название" />
                                 <div style={{ position: 'relative' }}>
@@ -270,7 +270,7 @@ const RecipeEditor = () => {
 
                 {/* ─── Ingredients ────────────────────────── */}
                 <div style={{ marginTop: '0.5rem' }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
+                    <div className="recipe-editor-section-heading" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
                         <h3 style={{ margin: 0, color: '#4caf50' }}>🌾 Ингредиенты</h3>
                         <button onClick={addIngredient} style={{ background: 'rgba(76,175,80,0.1)', border: '1px dashed #4caf50', color: '#4caf50', padding: '0.4rem 1rem', borderRadius: '4px', display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.85rem' }}>
                             <Plus size={16} /> Добавить
@@ -278,7 +278,7 @@ const RecipeEditor = () => {
                     </div>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
                         {(recipe.ingredients || []).map((ing, i) => (
-                            <div key={i} style={{ display: 'grid', gridTemplateColumns: '2fr 1fr 80px 40px', gap: '0.8rem', alignItems: 'center', background: 'rgba(255,255,255,0.03)', padding: '0.6rem 0.8rem', borderRadius: '4px', border: '1px solid #333' }}>
+                            <div key={i} className="recipe-form-row" style={{ display: 'grid', gridTemplateColumns: '2fr 1fr 80px 40px', gap: '0.8rem', alignItems: 'center', background: 'rgba(255,255,255,0.03)', padding: '0.6rem 0.8rem', borderRadius: '4px', border: '1px solid #333' }}>
                                 <input type="text" value={ing.name} onChange={(e) => updateIngredient(i, 'name', e.target.value)}
                                     placeholder="Название" style={inlineInputStyle} />
                                 <input type="number" step="0.1" value={ing.amount} onChange={(e) => updateIngredient(i, 'amount', parseFloat(e.target.value) || 0)}
@@ -301,7 +301,7 @@ const RecipeEditor = () => {
 
                 {/* ─── Hop Additions ──────────────────────── */}
                 <div style={{ marginTop: '0.5rem' }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
+                    <div className="recipe-editor-section-heading" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
                         <h3 style={{ margin: 0, color: '#03a9f4' }}>🌿 Хмель</h3>
                         <button onClick={addHop} style={{ background: 'rgba(3,169,244,0.1)', border: '1px dashed #03a9f4', color: '#03a9f4', padding: '0.4rem 1rem', borderRadius: '4px', display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.85rem' }}>
                             <Plus size={16} /> Добавить
@@ -309,7 +309,7 @@ const RecipeEditor = () => {
                     </div>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
                         {(recipe.hop_additions || []).map((hop, i) => (
-                            <div key={i} style={{ display: 'grid', gridTemplateColumns: '2fr 1fr 1fr 40px', gap: '0.8rem', alignItems: 'center', background: 'rgba(255,255,255,0.03)', padding: '0.6rem 0.8rem', borderRadius: '4px', border: '1px solid #333' }}>
+                            <div key={i} className="recipe-form-row" style={{ display: 'grid', gridTemplateColumns: '2fr 1fr 1fr 40px', gap: '0.8rem', alignItems: 'center', background: 'rgba(255,255,255,0.03)', padding: '0.6rem 0.8rem', borderRadius: '4px', border: '1px solid #333' }}>
                                 <input type="text" value={hop.name} onChange={(e) => updateHop(i, 'name', e.target.value)}
                                     placeholder="Сорт хмеля" style={inlineInputStyle} />
                                 <div style={{ position: 'relative' }}>
@@ -331,7 +331,7 @@ const RecipeEditor = () => {
                 </div>
 
                 {/* ─── Actions ────────────────────────────── */}
-                <div style={{ display: 'flex', gap: '1rem', marginTop: '2rem', flexWrap: 'wrap' }}>
+                <div className="recipe-save-actions" style={{ display: 'flex', gap: '1rem', marginTop: '2rem', flexWrap: 'wrap' }}>
                     <button onClick={() => navigate('/brewing/recipes')}
                         style={{ flex: '1 1 100px', padding: '1rem', background: 'transparent', border: '1px solid #444', color: '#fff', borderRadius: '4px' }}>
                         Отмена

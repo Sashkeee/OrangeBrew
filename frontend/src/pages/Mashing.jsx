@@ -402,6 +402,7 @@ const Mashing = () => {
                             <h3 style={{ margin: '1rem 0', zIndex: 1 }}>ТЭН</h3>
                             <input type="range" min="0" max="100" value={heaterPower || 0}
                                 className="control-slider"
+                                aria-label="Мощность ТЭН"
                                 style={{ accentColor: 'var(--primary-color)', zIndex: 1 }}
                                 onChange={e => handleHeaterChange(parseInt(e.target.value))}
                                 disabled={isStarted} />
@@ -472,8 +473,8 @@ const Mashing = () => {
                             </button>
                             <div style={{ width: '0.4rem' }} />
                             <span>МАСШТАБ</span>
-                            <button className="chart-zoom__btn" onClick={zoomIn}><ZoomIn size={14} /></button>
-                            <button className="chart-zoom__btn" onClick={zoomOut}><ZoomOut size={14} /></button>
+                            <button className="chart-zoom__btn" onClick={zoomIn} aria-label="Увеличить масштаб"><ZoomIn size={14} /></button>
+                            <button className="chart-zoom__btn" onClick={zoomOut} aria-label="Уменьшить масштаб"><ZoomOut size={14} /></button>
                             <button className="chart-zoom__btn chart-zoom__btn--text" onClick={() => { setGraphYMin(20); setGraphYMax(100); }}>СБРОС</button>
                         </div>
 

@@ -177,6 +177,7 @@ const Boiling = () => {
                                 <Zap size={18} color="var(--accent-red)" />
                             </div>
                             <input type="range" min="0" max="100" value={heaterPower}
+                                aria-label="Мощность ТЭН"
                                 className="control-slider" style={{ accentColor: 'var(--accent-red)' }}
                                 onChange={e => setHeater(parseInt(e.target.value))}
                                 disabled={isStarted && !isPaused} // Disable manual control if auto logic is running (ProcessManager controls heater in boil mode? Backend says it sets target, but boiling usually requires manual PWM or 100%. ProcessManager currently sets PID target to 100C. )

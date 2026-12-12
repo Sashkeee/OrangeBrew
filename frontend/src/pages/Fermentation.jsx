@@ -140,6 +140,7 @@ const Fermentation = () => {
                                 ОХЛАЖДЕНИЕ <Snowflake size={14} color="var(--accent-blue)" />
                             </div>
                             <input type="range" min={0} max={100} value={coolerPower}
+                                aria-label="Мощность охлаждения"
                                 className="control-slider" style={{ accentColor: 'var(--accent-blue)' }}
                                 onChange={e => { setCoolerPower(parseInt(e.target.value)); setCoolerAuto(false); }}
                                 disabled={!isStarted} />
@@ -292,9 +293,9 @@ const Fermentation = () => {
                             ЦЕЛЕВАЯ ТЕМПЕРАТУРА
                         </h3>
                         <div className="stepper">
-                            <button className="stepper__btn" onClick={() => setTargetTemp(p => Math.max(-2, p - 1))} disabled={!isStarted}>−</button>
+                            <button className="stepper__btn" aria-label="Уменьшить целевую температуру" onClick={() => setTargetTemp(p => Math.max(-2, p - 1))} disabled={!isStarted}>−</button>
                             <span className="stepper__value" style={{ color: 'var(--accent-blue)' }}>{targetTemp}°C</span>
-                            <button className="stepper__btn" onClick={() => setTargetTemp(p => Math.min(30, p + 1))} disabled={!isStarted}>+</button>
+                            <button className="stepper__btn" aria-label="Увеличить целевую температуру" onClick={() => setTargetTemp(p => Math.min(30, p + 1))} disabled={!isStarted}>+</button>
                         </div>
                         <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', textAlign: 'center', marginTop: '0.5rem' }}>
                             Рекомендуемо: {stage.tempRange[0]}—{stage.tempRange[1]}°C

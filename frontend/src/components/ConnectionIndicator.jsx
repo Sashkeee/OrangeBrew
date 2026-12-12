@@ -50,7 +50,7 @@ export function ConnectionIndicator() {
                     50% { opacity: 0.5; }
                 }
             `}</style>
-            <div style={style}>
+            <div className="ob-connection-indicator" data-connected={connected} role="status" style={style}>
                 <div style={dotStyle} />
                 {connected ? 'Online' : 'Offline'}
             </div>

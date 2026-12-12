@@ -10,6 +10,7 @@ import { writeAudit } from '../utils/audit.js';
 const log = logger.child({ module: 'Auth' });
 const router = express.Router();
 const { JWT_SECRET } = config;
+const usernamePattern = /^[A-Za-z][A-Za-z0-9]{2,31}$/;
 
 /** Build JWT payload + token string */
 function makeToken(user) {
@@ -128,7 +129,8 @@ router.post('/login', async (req, res) => {
  *                 type: string
  *                 minLength: 3
  *                 maxLength: 32
- *                 example: brewer42
+ *                 description: Starts with a Latin letter and contains only letters A–Z, a–z and digits 0–9.
+ *                 example: Brewer42
  *               email:
  *                 type: string
  *                 format: email
@@ -149,7 +151,7 @@ router.post('/login', async (req, res) => {
  *             schema:
  *               $ref: '#/components/schemas/AuthResponse'
  *       400:
- *         description: Validation error (missing fields, short password, invalid email, no consent)
+ *         description: Validation error (missing fields, invalid username or email, short password, no consent)
  *         content:
  *           application/json:
  *             schema:
@@ -169,8 +171,10 @@ router.post('/register', async (req, res) => {
         if (!username || !email || !password) {
             return res.status(400).json({ error: 'username, email and password are required' });
         }
-        if (username.length < 3 || username.length > 32) {
-            return res.status(400).json({ error: 'Username must be 3–32 characters' });
+        if (typeof username !== 'string' || !usernamePattern.test(username)) {
+            return res.status(400).json({
+                error: 'Логин должен содержать 3–32 символа и начинаться с латинской буквы. Допустимы только буквы A–Z, a–z и цифры 0–9.',
+            });
         }
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
             return res.status(400).json({ error: 'Invalid email format' });

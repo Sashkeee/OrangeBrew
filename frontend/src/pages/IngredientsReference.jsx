@@ -152,7 +152,7 @@ export default function IngredientsReference() {
     };
 
     return (
-        <div style={{ padding: '2rem 1rem', maxWidth: '1200px', margin: '0 auto' }}>
+        <div className="brew-catalog ingredient-reference" style={{ padding: '2rem 1rem', maxWidth: '1200px', margin: '0 auto' }}>
             <header style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '2rem' }}>
                 <button
                     onClick={() => navigate('/brewing')}
@@ -166,29 +166,33 @@ export default function IngredientsReference() {
                 </div>
             </header>
 
-            <div style={{ display: 'flex', gap: '1rem', marginBottom: '1.5rem', flexWrap: 'wrap' }}>
+            <div className="catalog-tabs" style={{ display: 'flex', gap: '1rem', marginBottom: '1.5rem', flexWrap: 'wrap' }}>
                 <button
                     onClick={() => setActiveTab('hop')}
+                    aria-pressed={activeTab === 'hop'}
                     style={{ flex: 1, padding: '1rem', background: activeTab === 'hop' ? 'rgba(76, 175, 80, 0.15)' : 'rgba(0,0,0,0.5)', border: `1px solid ${activeTab === 'hop' ? '#4caf50' : '#333'}`, color: activeTab === 'hop' ? '#4caf50' : '#888', borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem', fontWeight: 'bold' }}>
                     <HopsIcon size={20} /> Хмель
                 </button>
                 <button
                     onClick={() => setActiveTab('malt')}
+                    aria-pressed={activeTab === 'malt'}
                     style={{ flex: 1, padding: '1rem', background: activeTab === 'malt' ? 'rgba(255, 152, 0, 0.15)' : 'rgba(0,0,0,0.5)', border: `1px solid ${activeTab === 'malt' ? '#ff9800' : '#333'}`, color: activeTab === 'malt' ? '#ff9800' : '#888', borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem', fontWeight: 'bold' }}>
                     <MaltIcon size={20} /> Солод
                 </button>
                 <button
                     onClick={() => setActiveTab('yeast')}
+                    aria-pressed={activeTab === 'yeast'}
                     style={{ flex: 1, padding: '1rem', background: activeTab === 'yeast' ? 'rgba(3, 169, 244, 0.15)' : 'rgba(0,0,0,0.5)', border: `1px solid ${activeTab === 'yeast' ? '#03a9f4' : '#333'}`, color: activeTab === 'yeast' ? '#03a9f4' : '#888', borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem', fontWeight: 'bold' }}>
                     <YeastIcon size={20} /> Дрожжи
                 </button>
             </div>
 
-            <div className="industrial-panel" style={{ padding: '1.5rem', marginBottom: '2rem', display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
-                <div style={{ position: 'relative', flex: '1 1 300px' }}>
+            <div className="industrial-panel catalog-filters" style={{ padding: '1.5rem', marginBottom: '2rem', display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
+                <div className="catalog-search" style={{ position: 'relative', flex: '1 1 300px' }}>
                     <Search size={18} style={{ position: 'absolute', left: '1rem', top: '50%', transform: 'translateY(-50%)', color: '#888' }} />
                     <input
                         type="text"
+                        aria-label="Поиск по ингредиентам"
                         placeholder="Поиск по названию или описанию..."
                         value={searchTerm}
                         onChange={e => setSearchTerm(e.target.value)}
@@ -202,17 +206,17 @@ export default function IngredientsReference() {
                 </button>
             </div>
 
-            <div style={{ overflowX: 'auto', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.05)' }}>
+            <div className="catalog-table" role="region" aria-label="Таблица ингредиентов" tabIndex={0} style={{ overflowX: 'auto', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.05)' }}>
                 {renderTable()}
             </div>
 
             {/* ─── ADD MODAL ─── */}
             {showModal && (
                 <div style={{ position: 'fixed', top: 0, left: 0, width: '100%', height: '100%', background: 'rgba(0,0,0,0.8)', zIndex: 99999, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1rem' }}>
-                    <div className="industrial-panel" style={{ width: '100%', maxWidth: '500px', padding: '2rem' }}>
+                    <div className="industrial-panel ingredient-dialog" style={{ width: '100%', maxWidth: '500px', padding: '2rem' }}>
                         <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '1.5rem' }}>
                             <h2 style={{ margin: 0 }}>Добавить {activeTab === 'hop' ? 'Хмель' : activeTab === 'malt' ? 'Солод' : 'Дрожжи'}</h2>
-                            <button onClick={() => setShowModal(false)} style={{ background: 'none', border: 'none', color: '#fff' }}><X size={24} /></button>
+                            <button onClick={() => setShowModal(false)} aria-label="Закрыть" style={{ background: 'none', border: 'none', color: '#fff' }}><X size={24} /></button>
                         </div>
 
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>

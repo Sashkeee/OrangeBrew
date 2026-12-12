@@ -4,6 +4,8 @@ import { UserPlus, ShieldAlert } from 'lucide-react';
 import { API_BASE } from '../utils/constants';
 import { useAuth } from '../contexts/AuthContext';
 
+const usernamePattern = /^[A-Za-z][A-Za-z0-9]{2,31}$/;
+
 export default function Register() {
     const navigate = useNavigate();
     const { login } = useAuth();
@@ -19,6 +21,9 @@ export default function Register() {
         e.preventDefault();
         setError(null);
 
+        if (!usernamePattern.test(form.username)) {
+            return setError('Логин должен содержать 3–32 символа и начинаться с латинской буквы. Допустимы только буквы A–Z, a–z и цифры 0–9.');
+        }
         if (form.password !== form.passwordConfirm) {
             return setError('Пароли не совпадают');
         }
@@ -70,7 +75,7 @@ export default function Register() {
     };
 
     return (
-        <div style={{
+        <div className="auth-page" style={{
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -90,7 +95,7 @@ export default function Register() {
             }}>
                 {/* Logo */}
                 <div style={{ textAlign: 'center' }}>
-                    <div style={{
+                    <div className="auth-wordmark" style={{
                         fontSize: '2.2rem',
                         fontWeight: '900',
                         display: 'flex',
@@ -114,7 +119,7 @@ export default function Register() {
 
                 {/* Error */}
                 {error && (
-                    <div style={{
+                    <div className="auth-error" role="alert" style={{
                         background: 'rgba(244,67,54,0.1)',
                         border: '1px solid var(--state-error)',
                         padding: '1rem',
@@ -132,25 +137,25 @@ export default function Register() {
                 {/* Form */}
                 <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                     <div>
-                        <label style={labelStyle}>Логин</label>
-                        <input type="text" value={form.username} onChange={set('username')}
+                        <label htmlFor="register-username" style={labelStyle}>Логин</label>
+                        <input id="register-username" type="text" value={form.username} onChange={set('username')}
                             required minLength={3} maxLength={32}
                             placeholder="3–32 символа" style={inputStyle} />
                     </div>
                     <div>
-                        <label style={labelStyle}>Email</label>
-                        <input type="email" value={form.email} onChange={set('email')}
+                        <label htmlFor="register-email" style={labelStyle}>Email</label>
+                        <input id="register-email" type="email" value={form.email} onChange={set('email')}
                             required style={inputStyle} />
                     </div>
                     <div>
-                        <label style={labelStyle}>Пароль</label>
-                        <input type="password" value={form.password} onChange={set('password')}
+                        <label htmlFor="register-password" style={labelStyle}>Пароль</label>
+                        <input id="register-password" type="password" value={form.password} onChange={set('password')}
                             required minLength={8}
                             placeholder="Минимум 8 символов" style={inputStyle} />
                     </div>
                     <div>
-                        <label style={labelStyle}>Подтвердите пароль</label>
-                        <input type="password" value={form.passwordConfirm} onChange={set('passwordConfirm')}
+                        <label htmlFor="register-confirm-password" style={labelStyle}>Подтвердите пароль</label>
+                        <input id="register-confirm-password" type="password" value={form.passwordConfirm} onChange={set('passwordConfirm')}
                             required style={inputStyle} />
                     </div>
 

@@ -54,6 +54,7 @@ const LogoShowcase = () => {
 
     const LogoCard = ({ logo, isAI = false }) => (
         <motion.div
+            className="ob-logo-card"
             whileHover={{ y: -6, scale: 1.01 }}
             transition={{ type: 'spring', stiffness: 300, damping: 20 }}
             style={{
@@ -83,7 +84,7 @@ const LogoShowcase = () => {
                     <Sparkles size={10} /> AI Design
                 </div>
             )}
-            <div style={{
+            <div className="ob-logo-preview" style={{
                 padding: '1.5rem',
                 background: previewBg,
                 borderRadius: '12px',
@@ -136,7 +137,7 @@ const LogoShowcase = () => {
     );
 
     return (
-        <div style={{
+        <div className="ob-brand-library" data-preview={bgType} style={{
             padding: '2rem',
             maxWidth: '1400px',
             margin: '0 auto',
@@ -145,9 +146,10 @@ const LogoShowcase = () => {
             minHeight: '100vh',
             transition: 'all 0.4s ease'
         }}>
-            <header style={{ display: 'flex', alignItems: 'center', gap: '1.5rem', marginBottom: '3rem' }}>
+            <header className="ob-brand-library__header" style={{ display: 'flex', alignItems: 'center', gap: '1.5rem', marginBottom: '3rem' }}>
                 <button
                     onClick={() => navigate('/')}
+                    aria-label="Назад"
                     style={{ background: 'none', border: '1px solid #444', color: textColor, padding: '0.6rem', borderRadius: '8px', cursor: 'pointer' }}
                 >
                     <ArrowLeft size={20} />
@@ -158,7 +160,7 @@ const LogoShowcase = () => {
                 </div>
             </header>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 300px', gap: '2rem' }}>
+            <div className="ob-brand-library__layout" style={{ display: 'grid', gridTemplateColumns: '1fr 300px', gap: '2rem' }}>
                 <div>
                     {/* ★ AI SECTION */}
                     <div style={{ marginBottom: '3rem' }}>
@@ -178,7 +180,7 @@ const LogoShowcase = () => {
                                 NEW
                             </span>
                         </div>
-                        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '1.5rem' }}>
+                        <div className="ob-brand-library__grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '1.5rem' }}>
                             {aiLogos.map((logo) => <LogoCard key={logo.id} logo={logo} isAI={true} />)}
                         </div>
                     </div>
@@ -201,7 +203,7 @@ const LogoShowcase = () => {
                                 MOTION
                             </span>
                         </div>
-                        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '1.5rem' }}>
+                        <div className="ob-brand-library__grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '1.5rem' }}>
                             {animatedLogos.map((logo) => <LogoCard key={logo.id} logo={logo} isAI={true} />)}
                         </div>
                     </div>
@@ -217,29 +219,29 @@ const LogoShowcase = () => {
                                 Base Collection
                             </h2>
                         </div>
-                        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '1.5rem' }}>
+                        <div className="ob-brand-library__grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '1.5rem' }}>
                             {originalLogos.map((logo) => <LogoCard key={logo.id} logo={logo} isAI={false} />)}
                         </div>
                     </div>
                 </div>
 
                 {/* Sidebar Controls */}
-                <aside style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem', position: 'sticky', top: '2rem', height: 'fit-content' }}>
+                <aside className="ob-brand-library__options" style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem', position: 'sticky', top: '2rem', height: 'fit-content' }}>
                     <div style={{ padding: '1.5rem', background: cardBg, borderRadius: '16px', border: '1px solid rgba(128,128,128,0.1)' }}>
                         <h4 style={{ margin: '0 0 1.2rem 0', display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '1rem' }}>
                             <Palette size={18} color={primaryColor} /> Theme Controls
                         </h4>
 
                         <div style={{ marginBottom: '1.2rem' }}>
-                            <label style={{ fontSize: '0.7rem', color: subColor, display: 'block', marginBottom: '0.4rem', letterSpacing: '1px' }}>PRIMARY COLOR</label>
+                            <label id="logo-primary-label" htmlFor="logo-primary-text" style={{ fontSize: '0.7rem', color: subColor, display: 'block', marginBottom: '0.4rem', letterSpacing: '1px' }}>PRIMARY COLOR</label>
                             <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
                                 <input
-                                    type="color" value={primaryColor}
+                                    type="color" value={primaryColor} aria-labelledby="logo-primary-label"
                                     onChange={(e) => setPrimaryColor(e.target.value)}
                                     style={{ width: '42px', height: '36px', border: 'none', padding: 0, background: 'none', cursor: 'pointer' }}
                                 />
                                 <input
-                                    type="text" value={primaryColor.toUpperCase()}
+                                    type="text" value={primaryColor.toUpperCase()} id="logo-primary-text"
                                     onChange={(e) => setPrimaryColor(e.target.value)}
                                     style={{ flex: 1, padding: '0.5rem', background: 'rgba(128,128,128,0.1)', border: '1px solid rgba(128,128,128,0.2)', color: textColor, borderRadius: '6px', fontFamily: 'monospace', fontSize: '0.85rem' }}
                                 />
@@ -247,15 +249,15 @@ const LogoShowcase = () => {
                         </div>
 
                         <div style={{ marginBottom: '1.2rem' }}>
-                            <label style={{ fontSize: '0.7rem', color: subColor, display: 'block', marginBottom: '0.4rem', letterSpacing: '1px' }}>HOP / ACCENT COLOR</label>
+                            <label id="logo-accent-label" htmlFor="logo-accent-text" style={{ fontSize: '0.7rem', color: subColor, display: 'block', marginBottom: '0.4rem', letterSpacing: '1px' }}>HOP / ACCENT COLOR</label>
                             <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
                                 <input
-                                    type="color" value={accentColor}
+                                    type="color" value={accentColor} aria-labelledby="logo-accent-label"
                                     onChange={(e) => setAccentColor(e.target.value)}
                                     style={{ width: '42px', height: '36px', border: 'none', padding: 0, background: 'none', cursor: 'pointer' }}
                                 />
                                 <input
-                                    type="text" value={accentColor.toUpperCase()}
+                                    type="text" value={accentColor.toUpperCase()} id="logo-accent-text"
                                     onChange={(e) => setAccentColor(e.target.value)}
                                     style={{ flex: 1, padding: '0.5rem', background: 'rgba(128,128,128,0.1)', border: '1px solid rgba(128,128,128,0.2)', color: textColor, borderRadius: '6px', fontFamily: 'monospace', fontSize: '0.85rem' }}
                                 />
@@ -268,6 +270,7 @@ const LogoShowcase = () => {
                                 {['dark', 'light'].map(t => (
                                     <button
                                         key={t}
+                                        aria-pressed={bgType === t}
                                         onClick={() => setBgType(t)}
                                         style={{
                                             flex: 1, padding: '0.6rem', borderRadius: '6px', cursor: 'pointer',

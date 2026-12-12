@@ -270,11 +270,11 @@ const PublicLibrary = () => {
 
     // ── Render ───────────────────────────────────────────────
     return (
-        <div style={{ padding: '2rem 1rem', maxWidth: '900px', margin: '0 auto' }}>
+        <div className="brew-catalog recipe-library" style={{ padding: '2rem 1rem', maxWidth: '900px', margin: '0 auto' }}>
 
             {/* ── Header ───────────────────────────────────── */}
             <header style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '2rem' }}>
-                <button onClick={() => navigate('/brewing')}
+                <button onClick={() => navigate('/brewing')} aria-label="Назад к пивоварению"
                     style={{ background: 'none', border: '1px solid var(--border-color)', color: 'var(--text-primary)', padding: '0.5rem', borderRadius: '4px', cursor: 'pointer' }}>
                     <ArrowLeft size={20} />
                 </button>
@@ -285,17 +285,18 @@ const PublicLibrary = () => {
             </header>
 
             {/* ── Search + Filter ───────────────────────────── */}
-            <div style={{ display: 'flex', gap: '0.75rem', marginBottom: '1.5rem', flexWrap: 'wrap' }}>
-                <div style={{ flex: '2 1 220px', position: 'relative' }}>
+            <div className="catalog-filters" style={{ display: 'flex', gap: '0.75rem', marginBottom: '1.5rem', flexWrap: 'wrap' }}>
+                <div className="catalog-search" style={{ flex: '2 1 220px', position: 'relative' }}>
                     <Search size={16} style={{ position: 'absolute', left: '0.75rem', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-secondary)', pointerEvents: 'none' }} />
                     <input
                         value={query}
                         onChange={e => setQuery(e.target.value)}
+                        aria-label="Поиск рецептов"
                         placeholder="Поиск рецептов..."
                         style={{ width: '100%', padding: '0.65rem 0.75rem 0.65rem 2.25rem', background: '#111', border: '1px solid var(--border-color)', color: '#fff', borderRadius: '4px', boxSizing: 'border-box' }}
                     />
                     {query && (
-                        <button onClick={() => setQuery('')}
+                        <button onClick={() => setQuery('')} aria-label="Очистить поиск"
                             style={{ position: 'absolute', right: '0.5rem', top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', color: 'var(--text-secondary)', cursor: 'pointer', padding: '0.2rem' }}>
                             <X size={14} />
                         </button>
@@ -303,6 +304,7 @@ const PublicLibrary = () => {
                 </div>
                 <select
                     value={styleFilter}
+                    aria-label="Стиль рецепта"
                     onChange={e => setStyle(e.target.value)}
                     style={{ flex: '1 1 160px', padding: '0.65rem 0.75rem', background: '#111', border: '1px solid var(--border-color)', color: styleFilter ? '#fff' : 'var(--text-secondary)', borderRadius: '4px' }}
                 >
@@ -313,7 +315,7 @@ const PublicLibrary = () => {
 
             {/* ── Trending ──────────────────────────────────── */}
             {trending.length > 0 && !query && !styleFilter && (
-                <div style={{ marginBottom: '2rem' }}>
+                <div className="library-trending" style={{ marginBottom: '2rem' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.75rem', color: 'var(--text-secondary)', fontSize: '0.82rem', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
                         <TrendingUp size={14} /> Сейчас популярно
                     </div>
@@ -344,13 +346,20 @@ const PublicLibrary = () => {
                     {recipes.map(recipe => {
                         const expanded = expandedId === recipe.id;
                         return (
-                            <div key={recipe.id} className="industrial-panel" style={{ padding: '1.1rem 1.4rem', borderLeft: expanded ? '4px solid var(--primary-color)' : '4px solid transparent', transition: 'border-color 0.2s' }}>
+                            <div key={recipe.id} className="industrial-panel library-card" style={{ padding: '1.1rem 1.4rem', borderLeft: expanded ? '4px solid var(--primary-color)' : '4px solid transparent', transition: 'border-color 0.2s' }}>
 
                                 {/* ── Card Header ────────────────────────── */}
-                                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '1rem', cursor: 'pointer' }}
+                                <div className="library-card-toggle" role="button" tabIndex={0} aria-expanded={expanded}
+                                    style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '1rem', cursor: 'pointer' }}
+                                    onKeyDown={e => {
+                                        if (e.key === 'Enter' || e.key === ' ') {
+                                            e.preventDefault();
+                                            toggleExpand(recipe.id);
+                                        }
+                                    }}
                                     onClick={() => toggleExpand(recipe.id)}>
                                     <div style={{ flex: 1, minWidth: 0 }}>
-                                        <div style={{ fontSize: '1.1rem', fontWeight: 600, marginBottom: '0.3rem', wordBreak: 'break-word' }}>
+                                        <div className="library-card-title" style={{ fontSize: '1.1rem', fontWeight: 600, marginBottom: '0.3rem', wordBreak: 'break-word' }}>
                                             {recipe.name}
                                             {copyFeedback === recipe.id && (
                                                 <span style={{ marginLeft: '0.5rem', color: '#4caf50', fontSize: '0.8rem', fontWeight: 400 }}>✓ скопировано</span>

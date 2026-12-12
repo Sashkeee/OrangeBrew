@@ -77,6 +77,7 @@ export function ActiveProcessIndicator() {
         borderRadius: '12px',
         background: `rgba(${rgbColor}, 0.15)`,
         color: themeColor,
+        '--ob-process-accent': themeColor,
         border: `1px solid rgba(${rgbColor}, 0.4)`,
         cursor: 'pointer',
         boxShadow: '0 4px 12px rgba(0,0,0,0.5)',
@@ -86,7 +87,7 @@ export function ActiveProcessIndicator() {
     };
 
     return (
-        <div style={style} onClick={() => navigate(targetPath)} className="active-process-indicator" title="Нажмите, чтобы вернуться к процессу">
+        <button type="button" style={{ ...style, textAlign: 'left' }} onClick={() => navigate(targetPath)} className="active-process-indicator" title="Нажмите, чтобы вернуться к процессу">
             <style>{`
                 @keyframes pulse-icon {
                     0% { transform: scale(1); opacity: 1; }
@@ -99,12 +100,12 @@ export function ActiveProcessIndicator() {
                 }
             `}</style>
             <Activity size={24} style={{ animation: isPaused ? 'none' : 'pulse-icon 2s infinite', opacity: isPaused ? 0.6 : 1 }} />
-            <div style={{ display: 'flex', flexDirection: 'column' }}>
+            <span style={{ display: 'flex', flexDirection: 'column' }}>
                 <span style={{ fontWeight: 'bold', fontSize: '0.9rem' }}>{label}</span>
                 <span style={{ fontSize: '0.8rem', opacity: 0.8, fontFamily: 'monospace' }}>
                     {isPaused ? 'ПАУЗА' : formatElapsed(elapsedTime || 0)}
                 </span>
-            </div>
-        </div>
+            </span>
+        </button>
     );
 }

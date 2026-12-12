@@ -96,8 +96,8 @@ const inputStyle = {
 
 function UserTable({ users, selectedId, onSelect }) {
     return (
-        <div>
-            <div style={{ ...tableRowStyle, cursor: 'default', color: 'var(--text-secondary)', fontSize: '0.8rem', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+        <div className="admin-user-table">
+            <div className="admin-user-row" style={{ ...tableRowStyle, cursor: 'default', color: 'var(--text-secondary)', fontSize: '0.8rem', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                 <span>Пользователь</span>
                 <span>Email</span>
                 <span>Роль</span>
@@ -107,12 +107,22 @@ function UserTable({ users, selectedId, onSelect }) {
             {users.map(user => (
                 <div
                     key={user.id}
+                    className="admin-user-row"
+                    role="button"
+                    tabIndex={0}
+                    aria-pressed={selectedId === user.id}
                     style={{
                         ...tableRowStyle,
                         background: selectedId === user.id ? 'rgba(255, 152, 0, 0.1)' : 'transparent',
                         borderLeft: selectedId === user.id ? '3px solid var(--primary-color)' : '3px solid transparent',
                     }}
                     onClick={() => onSelect(user)}
+                    onKeyDown={event => {
+                        if (event.key === 'Enter' || event.key === ' ') {
+                            event.preventDefault();
+                            onSelect(user);
+                        }
+                    }}
                     onMouseEnter={e => { if (selectedId !== user.id) e.currentTarget.style.background = 'rgba(255,255,255,0.03)'; }}
                     onMouseLeave={e => { if (selectedId !== user.id) e.currentTarget.style.background = 'transparent'; }}
                 >
@@ -186,7 +196,7 @@ function ConfirmDialog({ title, message, onConfirm, onCancel, children }) {
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             background: 'rgba(0,0,0,0.6)', backdropFilter: 'blur(4px)',
         }} onClick={onCancel}>
-            <div style={{
+            <div className="admin-dialog" style={{
                 ...panelStyle,
                 maxWidth: '420px', width: '90%',
                 border: '1px solid rgba(255,152,0,0.3)',
@@ -315,15 +325,16 @@ export default function AdminPanel() {
     }, []);
 
     return (
-        <div style={{ padding: '1.5rem', maxWidth: '1400px', margin: '0 auto', minHeight: '100vh' }}>
+        <div className="admin-page" style={{ padding: '1.5rem', maxWidth: '1400px', margin: '0 auto', minHeight: '100vh' }}>
             {/* Header */}
             <motion.div
+                className="admin-page-heading"
                 initial={{ opacity: 0, y: -10 }}
                 animate={{ opacity: 1, y: 0 }}
                 style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.5rem' }}
             >
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                    <Link to="/" style={{ display: 'flex', alignItems: 'center', color: 'var(--text-secondary)', transition: 'color 0.2s' }}
+                    <Link to="/" aria-label="Назад" style={{ display: 'flex', alignItems: 'center', color: 'var(--text-secondary)', transition: 'color 0.2s' }}
                         onMouseEnter={e => e.currentTarget.style.color = 'var(--primary-color)'}
                         onMouseLeave={e => e.currentTarget.style.color = 'var(--text-secondary)'}
                     >
@@ -337,9 +348,10 @@ export default function AdminPanel() {
                 </button>
             </motion.div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: selectedUser ? '1fr 1fr' : '1fr', gap: '1.5rem' }}>
+            <div className="admin-layout" style={{ display: 'grid', gridTemplateColumns: selectedUser ? '1fr 1fr' : '1fr', gap: '1.5rem' }}>
                 {/* Left panel — User list */}
                 <motion.div
+                    className="admin-panel"
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     style={panelStyle}
@@ -360,14 +372,16 @@ export default function AdminPanel() {
                 {selectedUser && (
                     <motion.div
                         key={selectedUser.id}
+                        className="admin-panel"
                         initial={{ opacity: 0, x: 20 }}
                         animate={{ opacity: 1, x: 0 }}
                         style={panelStyle}
                     >
                         {/* User info header */}
-                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1rem' }}>
+                        <div className="admin-user-heading" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1rem' }}>
                             <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
                                 <button
+                                    aria-label="Закрыть карточку пользователя"
                                     style={{ ...btnStyle('var(--text-secondary)'), padding: '0.25rem 0.5rem' }}
                                     onClick={() => setSelectedUser(null)}
                                 >
@@ -385,7 +399,7 @@ export default function AdminPanel() {
                         </div>
 
                         {/* User info card */}
-                        <div style={{
+                        <div className="admin-user-details" style={{
                             display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)',
                             gap: '0.75rem', marginBottom: '1.5rem',
                             padding: '1rem', borderRadius: '8px',
@@ -412,13 +426,14 @@ export default function AdminPanel() {
                         </div>
 
                         {/* Tabs */}
-                        <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '1rem', borderBottom: '1px solid rgba(255,255,255,0.08)', paddingBottom: '0.5rem' }}>
+                        <div className="admin-tabs" style={{ display: 'flex', gap: '0.5rem', marginBottom: '1rem', borderBottom: '1px solid rgba(255,255,255,0.08)', paddingBottom: '0.5rem' }}>
                             {[
                                 { key: 'audit', label: 'Аудит-лог' },
                                 { key: 'actions', label: 'Действия' },
                             ].map(tab => (
                                 <button
                                     key={tab.key}
+                                    aria-pressed={activeTab === tab.key}
                                     style={{
                                         ...btnStyle(activeTab === tab.key ? 'var(--primary-color)' : 'var(--text-secondary)'),
                                         background: activeTab === tab.key ? 'rgba(255,152,0,0.15)' : 'transparent',
@@ -429,7 +444,7 @@ export default function AdminPanel() {
                                 </button>
                             ))}
                             {activeTab === 'audit' && (
-                                <button style={{ ...btnStyle('var(--text-secondary)'), marginLeft: 'auto', padding: '0.25rem 0.5rem' }} onClick={() => refreshAudit()}>
+                                <button aria-label="Обновить аудит-лог" style={{ ...btnStyle('var(--text-secondary)'), marginLeft: 'auto', padding: '0.25rem 0.5rem' }} onClick={() => refreshAudit()}>
                                     <RefreshCw size={14} />
                                 </button>
                             )}

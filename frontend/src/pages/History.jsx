@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
-import { ArrowLeft, Calendar, Clock, Beer, Loader, AlertTriangle, Trash2, Filter, Eye } from 'lucide-react';
+import { ArrowLeft, Calendar, ChevronDown, Clock, Loader, AlertTriangle, Trash2 } from 'lucide-react';
 import { sessionsApi } from '../api/client.js';
 
 import { ProcessChart } from '../components/ProcessChart.jsx';
@@ -114,7 +114,7 @@ const History = () => {
     };
 
     return (
-        <div style={{ padding: '2rem 1rem', maxWidth: '1000px', margin: '0 auto' }}>
+        <div className="ob-history" style={{ padding: '2rem 1rem', maxWidth: '1000px', margin: '0 auto' }}>
             <header style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '2rem' }}>
                 <button
                     onClick={() => navigate('/brewing')}
@@ -127,9 +127,9 @@ const History = () => {
             </header>
 
             {/* ─── Filter Bar ────────────────────────────── */}
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '1.5rem' }}>
+            <div className="ob-history__filters" style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '1.5rem' }}>
                 {filterButtons.map(f => (
-                    <button key={f.value} onClick={() => setFilter(f.value)}
+                    <button key={f.value} onClick={() => setFilter(f.value)} aria-pressed={filter === f.value}
                         style={{
                             padding: '0.4rem 0.8rem', borderRadius: '20px', fontSize: '0.8rem',
                             background: filter === f.value ? 'rgba(255,152,0,0.15)' : 'rgba(255,255,255,0.03)',
@@ -180,7 +180,7 @@ const History = () => {
                             initial={{ opacity: 0, x: -20 }}
                             animate={{ opacity: 1, x: 0 }}
                             transition={{ delay: index * 0.05 }}
-                            className="industrial-panel"
+                            className="industrial-panel ob-history__session"
                             style={{
                                 display: 'flex',
                                 flexDirection: 'column',
@@ -190,7 +190,7 @@ const History = () => {
                             }}
                             onClick={() => toggleExpand(session.id)}
                         >
-                            <div style={{
+                            <div className="ob-history__row" style={{
                                 padding: '1.5rem',
                                 display: 'flex',
                                 justifyContent: 'space-between',
@@ -198,7 +198,7 @@ const History = () => {
                                 flexWrap: 'wrap',
                                 gap: '1rem',
                             }}>
-                                <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem', flex: '1 1 300px' }}>
+                                <div className="ob-history__identity" style={{ display: 'flex', alignItems: 'center', gap: '1.5rem', flex: '1 1 300px' }}>
                                     <div style={{
                                         background: `${typeInfo.color}15`,
                                         padding: '0.8rem',
@@ -213,7 +213,7 @@ const History = () => {
                                         <h3 style={{ margin: '0 0 0.4rem 0', fontSize: '1.1rem' }}>
                                             {session.recipe_name || typeInfo.label}
                                         </h3>
-                                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem 1.5rem', color: 'var(--text-secondary)', fontSize: '0.85rem' }}>
+                                        <div className="ob-history__meta" style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem 1.5rem', color: 'var(--text-secondary)', fontSize: '0.85rem' }}>
                                             <span style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                                                 <Calendar size={14} aria-hidden="true" /> {formatDate(session.started_at)}
                                             </span>
@@ -231,7 +231,20 @@ const History = () => {
                                     </div>
                                 </div>
 
-                                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                                <div className="ob-history__actions" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                                    <button
+                                        type="button"
+                                        className="ob-history__toggle"
+                                        style={{ display: 'var(--ob-history-toggle-display, none)' }}
+                                        aria-label={session.recipe_name || typeInfo.label}
+                                        aria-expanded={expandedId === session.id}
+                                        onClick={e => {
+                                            e.stopPropagation();
+                                            toggleExpand(session.id);
+                                        }}
+                                    >
+                                        <ChevronDown size={16} aria-hidden="true" />
+                                    </button>
                                     <button
                                         onClick={(e) => handleDelete(e, session.id)}
                                         aria-label="Удалить сессию"
@@ -244,7 +257,7 @@ const History = () => {
 
                             {/* ─── Expanded Area ─── */}
                             {expandedId === session.id && (
-                                <div style={{
+                                <div className="ob-history__details" style={{
                                     padding: '1.5rem',
                                     borderTop: '1px solid rgba(255,255,255,0.05)',
                                     background: 'rgba(0,0,0,0.2)'
@@ -293,7 +306,7 @@ const History = () => {
                                         </div>
                                     ) : (
                                         chartData[session.id] && chartData[session.id].length > 0 ? (
-                                            <div style={{ height: '300px', width: '100%', marginTop: '1rem' }}>
+                                            <div className="ob-history__chart" style={{ height: '300px', width: '100%', marginTop: '1rem' }}>
                                                 <ProcessChart
                                                     data={chartData[session.id]}
                                                     lines={[{ dataKey: 'temp', color: typeInfo.color, name: 'Температура' }]}

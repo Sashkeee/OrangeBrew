@@ -74,7 +74,7 @@ export default function Calculators() {
     };
 
     return (
-        <div style={{ padding: '2rem 1rem', maxWidth: '1000px', margin: '0 auto' }}>
+        <div className="brew-catalog brew-calculators" style={{ padding: '2rem 1rem', maxWidth: '1000px', margin: '0 auto' }}>
             <header style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '2rem' }}>
                 <button
                     onClick={() => navigate(-1)}
@@ -88,29 +88,34 @@ export default function Calculators() {
                 </h1>
             </header>
 
-            <div style={{ display: 'flex', gap: '1rem', marginBottom: '2rem', flexWrap: 'wrap' }}>
+            <div className="catalog-tabs" style={{ display: 'flex', gap: '1rem', marginBottom: '2rem', flexWrap: 'wrap' }}>
                 <button
                     onClick={() => setActiveCalc('abv')}
+                    aria-pressed={activeCalc === 'abv'}
                     style={{ flex: '1 1 200px', padding: '1rem', background: activeCalc === 'abv' ? 'rgba(76, 175, 80, 0.15)' : 'rgba(0,0,0,0.5)', border: `1px solid ${activeCalc === 'abv' ? '#4caf50' : '#333'}`, color: activeCalc === 'abv' ? '#4caf50' : '#888', borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem', fontWeight: 'bold' }}>
                     <Percent size={18} /> Крепость пива
                 </button>
                 <button
                     onClick={() => setActiveCalc('hydro')}
+                    aria-pressed={activeCalc === 'hydro'}
                     style={{ flex: '1 1 200px', padding: '1rem', background: activeCalc === 'hydro' ? 'rgba(255, 152, 0, 0.15)' : 'rgba(0,0,0,0.5)', border: `1px solid ${activeCalc === 'hydro' ? '#ff9800' : '#333'}`, color: activeCalc === 'hydro' ? '#ff9800' : '#888', borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem', fontWeight: 'bold' }}>
                     <Thermometer size={18} /> Коррекция ареометра
                 </button>
                 <button
                     onClick={() => setActiveCalc('dilute')}
+                    aria-pressed={activeCalc === 'dilute'}
                     style={{ flex: '1 1 200px', padding: '1rem', background: activeCalc === 'dilute' ? 'rgba(3, 169, 244, 0.15)' : 'rgba(0,0,0,0.5)', border: `1px solid ${activeCalc === 'dilute' ? '#03a9f4' : '#333'}`, color: activeCalc === 'dilute' ? '#03a9f4' : '#888', borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem', fontWeight: 'bold' }}>
                     <Droplet size={18} /> Разбавление водой
                 </button>
                 <button
                     onClick={() => setActiveCalc('mix')}
+                    aria-pressed={activeCalc === 'mix'}
                     style={{ flex: '1 1 200px', padding: '1rem', background: activeCalc === 'mix' ? 'rgba(156, 39, 176, 0.15)' : 'rgba(0,0,0,0.5)', border: `1px solid ${activeCalc === 'mix' ? '#9c27b0' : '#333'}`, color: activeCalc === 'mix' ? '#9c27b0' : '#888', borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem', fontWeight: 'bold' }}>
                     <FlaskConical size={18} /> Смешивание спиртов
                 </button>
                 <button
                     onClick={() => setActiveCalc('refract')}
+                    aria-pressed={activeCalc === 'refract'}
                     style={{ flex: '1 1 200px', padding: '1rem', background: activeCalc === 'refract' ? 'rgba(233, 30, 99, 0.15)' : 'rgba(0,0,0,0.5)', border: `1px solid ${activeCalc === 'refract' ? '#e91e63' : '#333'}`, color: activeCalc === 'refract' ? '#e91e63' : '#888', borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem', fontWeight: 'bold' }}>
                     <Eye size={18} /> Рефрактометр
                 </button>
@@ -134,7 +139,7 @@ export default function Calculators() {
                             </div>
                         </div>
 
-                        <div style={{ marginTop: '2rem', padding: '1.5rem', background: 'rgba(76, 175, 80, 0.1)', border: '1px solid rgba(76, 175, 80, 0.3)', borderRadius: '8px', textAlign: 'center' }}>
+                        <div className="calculator-result" style={{ marginTop: '2rem', padding: '1.5rem', background: 'rgba(76, 175, 80, 0.1)', border: '1px solid rgba(76, 175, 80, 0.3)', borderRadius: '8px', textAlign: 'center' }}>
                             <div style={{ fontSize: '1.2rem', color: '#ccc' }}>Крепость (Алкоголь по объему):</div>
                             <div style={{ fontSize: '3rem', fontWeight: 'bold', color: '#4caf50' }}>{calcAbv()}%</div>
                         </div>
@@ -162,7 +167,7 @@ export default function Calculators() {
                             </div>
                         </div>
 
-                        <div style={{ marginTop: '2rem', padding: '1.5rem', background: 'rgba(255, 152, 0, 0.1)', border: '1px solid rgba(255, 152, 0, 0.3)', borderRadius: '8px', textAlign: 'center' }}>
+                        <div className="calculator-result" style={{ marginTop: '2rem', padding: '1.5rem', background: 'rgba(255, 152, 0, 0.1)', border: '1px solid rgba(255, 152, 0, 0.3)', borderRadius: '8px', textAlign: 'center' }}>
                             <div style={{ fontSize: '1.2rem', color: '#ccc' }}>Скорректированная плотность (SG):</div>
                             <div style={{ fontSize: '3rem', fontWeight: 'bold', color: '#ff9800' }}>{calcCorrection()}</div>
                         </div>
@@ -190,7 +195,7 @@ export default function Calculators() {
                             </div>
                         </div>
 
-                        <div style={{ marginTop: '2rem', padding: '1.5rem', background: 'rgba(3, 169, 244, 0.1)', border: '1px solid rgba(3, 169, 244, 0.3)', borderRadius: '8px', textAlign: 'center' }}>
+                        <div className="calculator-result" style={{ marginTop: '2rem', padding: '1.5rem', background: 'rgba(3, 169, 244, 0.1)', border: '1px solid rgba(3, 169, 244, 0.3)', borderRadius: '8px', textAlign: 'center' }}>
                             <div style={{ fontSize: '1.2rem', color: '#ccc' }}>Необходимо добавить воды:</div>
                             <div style={{ fontSize: '3rem', fontWeight: 'bold', color: '#03a9f4' }}>{calcDilution()} мл</div>
                             <div style={{ marginTop: '0.5rem', color: '#888', fontSize: '0.9rem' }}>Итоговый объем: {parseFloat(volDilute) + parseFloat(calcDilution())} мл</div>
@@ -200,7 +205,7 @@ export default function Calculators() {
 
                 {/* 4. Mixing */}
                 {activeCalc === 'mix' && (
-                    <div className="industrial-panel" style={{ padding: '2rem' }}>
+                    <div className="industrial-panel calculator-mix" style={{ padding: '2rem' }}>
                         <h2 style={{ top: 0, marginTop: 0, color: '#9c27b0' }}>Смешивание жидкостей разной крепости</h2>
                         <p style={{ color: '#888', marginBottom: '2rem' }}>Помогает узнать итоговую крепость при сливании спиртов (например, тело и хвосты).</p>
 
@@ -223,7 +228,7 @@ export default function Calculators() {
                             </div>
                         </div>
 
-                        <div style={{ marginTop: '2rem', padding: '1.5rem', background: 'rgba(156, 39, 176, 0.1)', border: '1px solid rgba(156, 39, 176, 0.3)', borderRadius: '8px', textAlign: 'center' }}>
+                        <div className="calculator-result" style={{ marginTop: '2rem', padding: '1.5rem', background: 'rgba(156, 39, 176, 0.1)', border: '1px solid rgba(156, 39, 176, 0.3)', borderRadius: '8px', textAlign: 'center' }}>
                             <div style={{ fontSize: '1.2rem', color: '#ccc' }}>Итоговая крепость смеси:</div>
                             <div style={{ fontSize: '3rem', fontWeight: 'bold', color: '#9c27b0' }}>{calcMixing()}%</div>
                             <div style={{ marginTop: '0.5rem', color: '#888', fontSize: '0.9rem' }}>Итоговый объем: {parseFloat(v1) + parseFloat(v2)} мл</div>
@@ -255,7 +260,7 @@ export default function Calculators() {
                             </div>
                         </div>
 
-                        <div style={{ marginTop: '2rem', padding: '1.5rem', background: 'rgba(233, 30, 99, 0.1)', border: '1px solid rgba(233, 30, 99, 0.3)', borderRadius: '8px', display: 'flex', flexWrap: 'wrap', gap: '2rem', justifyContent: 'space-around' }}>
+                        <div className="calculator-result calculator-result-grid" style={{ marginTop: '2rem', padding: '1.5rem', background: 'rgba(233, 30, 99, 0.1)', border: '1px solid rgba(233, 30, 99, 0.3)', borderRadius: '8px', display: 'flex', flexWrap: 'wrap', gap: '2rem', justifyContent: 'space-around' }}>
                             <div style={{ textAlign: 'center' }}>
                                 <div style={{ fontSize: '1.1rem', color: '#bbb', marginBottom: '0.5rem' }}>Расчетная OG (SG)</div>
                                 <div style={{ fontSize: '2rem', fontWeight: 'bold', color: '#fff' }}>{calcRefractometer().og}</div>

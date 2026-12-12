@@ -157,7 +157,7 @@ export function ProcessChart({
             }}>
                 <span style={{ letterSpacing: '0.05em' }}>ПЕРИОД:</span>
                 {[{ v: null, l: 'ВСЁ' }, { v: 30, l: '30м' }, { v: 60, l: '1ч' }, { v: 120, l: '2ч' }].map(({ v, l }) => (
-                    <button key={l} className="chart-zoom__btn"
+                    <button key={l} className="chart-zoom__btn" aria-pressed={periodMinutes === v}
                         onClick={() => setPeriodMinutes(v)}
                         style={{
                             padding: '0.2rem 0.45rem',
@@ -176,6 +176,7 @@ export function ProcessChart({
                     <button className="chart-zoom__btn"
                         onClick={() => setShowHeaterPower(v => !v)}
                         title="Показать мощность нагревателя"
+                        aria-pressed={showHeaterPower}
                         style={{
                             padding: '0.2rem 0.5rem',
                             background: showHeaterPower ? 'rgba(255,82,82,0.15)' : undefined,
@@ -189,6 +190,7 @@ export function ProcessChart({
                     <button className="chart-zoom__btn"
                         onClick={() => setShowPrevSession(v => !v)}
                         title="Сравнить с предыдущей варкой того же рецепта"
+                        aria-pressed={showPrevSession}
                         style={{
                             padding: '0.2rem 0.5rem',
                             background: showPrevSession ? 'rgba(100,181,246,0.15)' : undefined,
@@ -201,8 +203,8 @@ export function ProcessChart({
 
                 <div style={{ width: '0.4rem' }} />
                 <span>МАСШТАБ</span>
-                <button className="chart-zoom__btn" onClick={zoomIn}><ZoomIn size={14} /></button>
-                <button className="chart-zoom__btn" onClick={zoomOut}><ZoomOut size={14} /></button>
+                <button className="chart-zoom__btn" onClick={zoomIn} aria-label="Увеличить масштаб"><ZoomIn size={14} /></button>
+                <button className="chart-zoom__btn" onClick={zoomOut} aria-label="Уменьшить масштаб"><ZoomOut size={14} /></button>
                 <button className="chart-zoom__btn chart-zoom__btn--text" onClick={zoomReset}>СБРОС</button>
             </div>
 

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5f1">
+  <title>Учебные уведомления · OrangeBrew</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header><div class="bar">
+    <div class="brand"><span class="mark" aria-hidden="true">≋</span>OrangeBrew</div>
+    <span id="health" class="indicator" role="status">Проверяем готовность</span>
+  </div></header>
+  <main>
+    <h1>Учебные уведомления</h1>
+    <div class="workbench">
+      <form id="send-form" class="panel">
+        <label for="message">Текст уведомления</label>
+        <textarea id="message" name="message" rows="3" aria-describedby="field-error">Учебное уведомление</textarea>
+        <p id="field-error" role="alert"></p>
+        <button id="send" type="submit">Отправить тестовое уведомление</button>
+      </form>
+      <section class="panel receipt" aria-labelledby="receipt-title">
+        <h2 id="receipt-title">Последняя отправка</h2>
+        <div role="status">
+          <p id="status">Уведомление ещё не отправлялось</p>
+          <div id="identifier" hidden><span>eventId</span><code id="event-id"></code></div>
+        </div>
+      </section>
+    </div>
+    <section aria-labelledby="history-title">
+      <div class="history-heading"><h2 id="history-title">История уведомлений</h2><span>Последние 25 из SQLite</span></div>
+      <div class="history">
+        <p id="history-note" role="status">Загружаем историю…</p>
+        <div class="scroll"><table hidden>
+          <thead><tr><th>Время обработки</th><th>Тип</th><th>ID пользователя</th><th>Текст</th><th>eventId</th></tr></thead>
+          <tbody></tbody>
+        </table></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

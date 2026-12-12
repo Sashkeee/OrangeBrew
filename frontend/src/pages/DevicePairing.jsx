@@ -122,7 +122,7 @@ export default function DevicePairing() {
 
     // ── Step: idle ────────────────────────────────────────────
     if (step === 'idle') return (
-        <div style={{ display: 'flex', justifyContent: 'center', padding: '3rem 1rem' }}>
+        <div className="pairing-page" style={{ display: 'flex', justifyContent: 'center', padding: '3rem 1rem' }}>
             <div className="industrial-panel" style={panelStyle}>
                 <h2 style={{ color: 'var(--text-primary)', margin: 0, display: 'flex', alignItems: 'center', gap: '0.7rem' }}>
                     <Wifi size={24} color="#ffa000" /> Подключить устройство
@@ -139,7 +139,7 @@ export default function DevicePairing() {
                 </ol>
 
                 {error && (
-                    <div style={{
+                    <div role="alert" style={{
                         background: 'rgba(244,67,54,0.1)',
                         border: '1px solid var(--state-error)',
                         padding: '0.8rem 1rem',
@@ -171,7 +171,7 @@ export default function DevicePairing() {
 
     // ── Step: waiting ─────────────────────────────────────────
     if (step === 'waiting') return (
-        <div style={{ display: 'flex', justifyContent: 'center', padding: '3rem 1rem' }}>
+        <div className="pairing-page" style={{ display: 'flex', justifyContent: 'center', padding: '3rem 1rem' }}>
             <div className="industrial-panel" style={panelStyle}>
                 <h2 style={{ color: 'var(--text-primary)', margin: 0, display: 'flex', alignItems: 'center', gap: '0.7rem' }}>
                     <Wifi size={24} color="#ffa000" /> Ожидание устройства
@@ -182,14 +182,14 @@ export default function DevicePairing() {
                 </p>
 
                 {/* Big code display */}
-                <div style={{
+                <div className="pairing-code" style={{
                     background: '#111',
                     border: '2px solid #ffa000',
                     borderRadius: '8px',
                     padding: '1.5rem',
                     textAlign: 'center',
                 }}>
-                    <div style={{
+                    <div className="pairing-code-value" role="status" style={{
                         fontSize: '2.8rem',
                         fontWeight: '900',
                         letterSpacing: '0.4rem',
@@ -244,7 +244,7 @@ export default function DevicePairing() {
 
     // ── Step: paired ──────────────────────────────────────────
     if (step === 'paired') return (
-        <div style={{ display: 'flex', justifyContent: 'center', padding: '3rem 1rem' }}>
+        <div className="pairing-page" style={{ display: 'flex', justifyContent: 'center', padding: '3rem 1rem' }}>
             <div className="industrial-panel" style={panelStyle}>
                 <div style={{ textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem' }}>
                     <CheckCircle size={56} color="#4caf50" />
@@ -281,7 +281,7 @@ export default function DevicePairing() {
 
     // ── Step: expired ─────────────────────────────────────────
     return (
-        <div style={{ display: 'flex', justifyContent: 'center', padding: '3rem 1rem' }}>
+        <div className="pairing-page" style={{ display: 'flex', justifyContent: 'center', padding: '3rem 1rem' }}>
             <div className="industrial-panel" style={panelStyle}>
                 <div style={{ textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem' }}>
                     <AlertCircle size={48} color="var(--state-error)" />

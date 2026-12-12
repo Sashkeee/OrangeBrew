@@ -135,6 +135,7 @@ const Rectification = () => {
                                 ТЭН <Zap size={11} color="var(--primary-color)" />
                             </div>
                             <input type="range" min={0} max={100} value={heaterPower}
+                                aria-label="Мощность ТЭН"
                                 className="control-slider" style={{ accentColor: 'var(--primary-color)' }}
                                 onChange={e => setHeater(parseInt(e.target.value))}
                                 disabled={!isStarted} />
@@ -143,7 +144,7 @@ const Rectification = () => {
 
                         {/* Dephlegmator */}
                         <div className="industrial-panel control-panel" style={{ borderTop: `2px solid ${ACCENT}` }}>
-                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.4rem' }}>
+                            <div className="ob-rectification__mode" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.4rem' }}>
                                 <span className="control-panel__label" style={{ marginBottom: 0 }}>
                                     ДЕФЛЕГМАТОР <Droplets size={11} color={ACCENT} />
                                 </span>
@@ -156,6 +157,7 @@ const Rectification = () => {
                                 </button>
                             </div>
                             <input type="range" min={0} max={100} value={dephlegPower}
+                                aria-label="Мощность дефлегматора"
                                 className="control-slider" style={{ accentColor: ACCENT }}
                                 onChange={e => { if (dephlegMode === 'manual') setDephleg(parseInt(e.target.value)); }}
                                 disabled={!isStarted || dephlegMode === 'auto'} />
@@ -166,6 +168,7 @@ const Rectification = () => {
                         <div className="industrial-panel control-panel">
                             <div className="control-panel__label">ОХЛАЖДЕНИЕ</div>
                             <input type="range" min={0} max={100} value={coolingPower}
+                                aria-label="Мощность охлаждения"
                                 className="control-slider" style={{ accentColor: 'var(--accent-blue)' }}
                                 onChange={e => setCooler(parseInt(e.target.value))}
                                 disabled={!isStarted} />
@@ -216,22 +219,22 @@ const Rectification = () => {
 
                     {/* Reflux ratio + Target ABV */}
                     <div className="industrial-panel" style={{ padding: '1.2rem' }}>
-                        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+                        <div className="ob-rectification__setpoints" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
                             <div style={{ textAlign: 'center' }}>
                                 <div className="control-panel__label" style={{ justifyContent: 'center', marginBottom: '0.3rem' }}>ФЛЕГМОВОЕ ЧИСЛО</div>
                                 <div className="stepper">
-                                    <button className="stepper__btn" onClick={() => setRefluxRatio(r => Math.max(1, r - 1))} disabled={!isStarted}>−</button>
+                                    <button className="stepper__btn" aria-label="Уменьшить флегмовое число" onClick={() => setRefluxRatio(r => Math.max(1, r - 1))} disabled={!isStarted}>−</button>
                                     <span className="stepper__value" style={{ color: ACCENT }}>{refluxRatio}</span>
-                                    <button className="stepper__btn" onClick={() => setRefluxRatio(r => Math.min(20, r + 1))} disabled={!isStarted}>+</button>
+                                    <button className="stepper__btn" aria-label="Увеличить флегмовое число" onClick={() => setRefluxRatio(r => Math.min(20, r + 1))} disabled={!isStarted}>+</button>
                                 </div>
                                 <div style={{ fontSize: '0.6rem', color: 'var(--text-secondary)', marginTop: '0.2rem' }}>возврат:отбор</div>
                             </div>
                             <div style={{ textAlign: 'center' }}>
                                 <div className="control-panel__label" style={{ justifyContent: 'center', marginBottom: '0.3rem' }}>ЦЕЛЕВАЯ КРЕПОСТЬ</div>
                                 <div className="stepper">
-                                    <button className="stepper__btn" onClick={() => setTargetAbv(a => Math.max(90, +(a - 0.5).toFixed(1)))} disabled={!isStarted}>−</button>
+                                    <button className="stepper__btn" aria-label="Уменьшить целевую крепость" onClick={() => setTargetAbv(a => Math.max(90, +(a - 0.5).toFixed(1)))} disabled={!isStarted}>−</button>
                                     <span className="stepper__value" style={{ color: '#4caf50', fontSize: '1.4rem' }}>{targetAbv}%</span>
-                                    <button className="stepper__btn" onClick={() => setTargetAbv(a => Math.min(97, +(a + 0.5).toFixed(1)))} disabled={!isStarted}>+</button>
+                                    <button className="stepper__btn" aria-label="Увеличить целевую крепость" onClick={() => setTargetAbv(a => Math.min(97, +(a + 0.5).toFixed(1)))} disabled={!isStarted}>+</button>
                                 </div>
                                 <div style={{ fontSize: '0.6rem', color: 'var(--text-secondary)', marginTop: '0.2rem' }}>ABV спирта</div>
                             </div>

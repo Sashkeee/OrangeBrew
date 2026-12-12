@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import {
@@ -7,7 +7,11 @@ import {
     Droplets, Info, Layers, Palette, Zap
 } from 'lucide-react';
 import { recipesApi, sessionsApi } from '../api/client.js';
-import { DEFAULT_HOPS, DEFAULT_MALTS, DEFAULT_YEASTS, getIngredientsFromStorage } from '../utils/ingredients';
+import HopScheduleFeedback from '../components/HopScheduleFeedback.jsx';
+import {
+    INGREDIENT_DICTIONARY_KEYS, RECIPE_INGREDIENT_TYPES, changeRecipeIngredient,
+    getHopSchedule, getRecipeIngredientDictionary,
+} from '../utils/recipeIngredients.js';
 import { AnimatedHopNeonLogo } from '../components/Logos';
 
 // Design Tokens - Advanced Glassmorphism
@@ -21,7 +25,7 @@ const TEXT_MUTED = 'rgba(255, 255, 255, 0.5)';
 // --- Sub-components outside main component ---
 
 const BackgroundDecor = ({ isMobile }) => (
-    <div style={{ position: 'fixed', inset: 0, zIndex: 0, pointerEvents: 'none', background: BG_DARK, overflow: 'hidden' }}>
+    <div className="recipe-v2-backdrop" style={{ position: 'fixed', inset: 0, zIndex: 0, pointerEvents: 'none', background: BG_DARK, overflow: 'hidden' }}>
         {[...Array(isMobile ? 3 : 5)].map((_, i) => (
             <motion.div
                 key={i}
@@ -54,6 +58,7 @@ const BackgroundDecor = ({ isMobile }) => (
 
 const GlassCard = ({ children, isMobile, style = {} }) => (
     <motion.div
+        className="recipe-v2-panel"
         initial={{ y: 20, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         style={{
@@ -96,16 +101,8 @@ const RecipeConstructor_V2 = () => {
         return () => window.removeEventListener('resize', handleResize);
     }, []);
 
-    const [dictionary, setDictionary] = useState({ malt: [], hop: [], yeast: [] });
-
-    useEffect(() => {
-        const custom = getIngredientsFromStorage();
-        setDictionary({
-            malt: [...DEFAULT_MALTS, ...custom.malt],
-            hop: [...DEFAULT_HOPS, ...custom.hop],
-            yeast: [...DEFAULT_YEASTS, ...custom.yeast]
-        });
-    }, []);
+    const [dictionary] = useState(getRecipeIngredientDictionary);
+    const nextRowId = useRef(0);
 
     const [recipe, setRecipe] = useState({
         name: '', style: '', notes: '',
@@ -115,6 +112,7 @@ const RecipeConstructor_V2 = () => {
         ingredients: [],
         hop_additions: [],
     });
+    const hopSchedule = getHopSchedule(recipe.ingredients, recipe.hop_additions);
 
     // --- CALCULATIONS ---
     const stats = useMemo(() => {
@@ -179,22 +177,14 @@ const RecipeConstructor_V2 = () => {
     const removeStep = (id) => recipe.mash_steps.length > 1 && setRecipe({ ...recipe, mash_steps: recipe.mash_steps.filter(s => s.id !== id) });
     const updateStep = (id, field, value) => setRecipe({ ...recipe, mash_steps: recipe.mash_steps.map(s => s.id === id ? { ...s, [field]: value } : s) });
 
-    const addIngredient = () => setRecipe({ ...recipe, ingredients: [...recipe.ingredients, { id: Date.now().toString(), name: '', amount: '', unit: 'кг', type: 'Солод' }] });
+    const addIngredient = () => setRecipe({ ...recipe, ingredients: [...recipe.ingredients, { id: String(++nextRowId.current), name: '', amount: '', unit: 'кг', type: 'Солод' }] });
     const removeIngredient = (id) => setRecipe({ ...recipe, ingredients: recipe.ingredients.filter(i => i.id !== id) });
     const updateIngredient = (id, field, value) => setRecipe({
         ...recipe,
-        ingredients: recipe.ingredients.map(i => {
-            if (i.id === id) {
-                const updated = { ...i, [field]: value };
-                if (field === 'type' && value === 'Вода') updated.unit = 'л';
-                else if (field === 'type' && value !== 'Вода' && i.unit === 'л') updated.unit = 'кг';
-                return updated;
-            }
-            return i;
-        })
+        ingredients: recipe.ingredients.map(i => i.id === id ? changeRecipeIngredient(i, field, value) : i)
     });
 
-    const addHop = () => setRecipe({ ...recipe, hop_additions: [...recipe.hop_additions, { id: Date.now().toString(), name: '', amount: 10, time: 10 }] });
+    const addHop = () => setRecipe({ ...recipe, hop_additions: [...recipe.hop_additions, { id: String(++nextRowId.current), name: '', amount: '', time: 10 }] });
     const removeHop = (id) => setRecipe({ ...recipe, hop_additions: recipe.hop_additions.filter(h => h.id !== id) });
     const updateHop = (id, field, value) => setRecipe({ ...recipe, hop_additions: recipe.hop_additions.map(h => h.id === id ? { ...h, [field]: value } : h) });
 
@@ -205,6 +195,10 @@ const RecipeConstructor_V2 = () => {
                 alert(`Ошибка: Температура паузы #${i + 2} (${recipe.mash_steps[i + 1].temp}°C) должна быть выше температуры паузы #${i + 1} (${recipe.mash_steps[i].temp}°C).`);
                 return false;
             }
+        }
+        if (hopSchedule.errors.length > 0) {
+            alert(hopSchedule.errors.join('\n'));
+            return false;
         }
         return true;
     };
@@ -263,15 +257,16 @@ const RecipeConstructor_V2 = () => {
         <div style={{ minHeight: '100vh', position: 'relative', color: '#fff', overflowX: 'hidden' }}>
             <BackgroundDecor isMobile={isMobile} />
 
-            <div style={{ maxWidth: '1000px', margin: '0 auto', padding: isMobile ? '1.5rem 1rem 12rem' : '4rem 1rem', position: 'relative', zIndex: 1 }}>
+            <div className="brew-catalog recipe-constructor-v2" style={{ maxWidth: '1000px', margin: '0 auto', padding: isMobile ? '1.5rem 1rem 12rem' : '4rem 1rem', position: 'relative', zIndex: 1 }}>
 
                 {/* HEADER */}
                 <header style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: isMobile ? '2rem' : '4rem' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: isMobile ? '1rem' : '2.5rem' }}>
+                    <div className="recipe-v2-title" style={{ display: 'flex', alignItems: 'center', gap: isMobile ? '1rem' : '2.5rem' }}>
                         <motion.button
                             whileHover={{ scale: 1.1 }}
                             whileTap={{ scale: 0.9 }}
                             onClick={() => navigate('/brewing')}
+                            aria-label="Назад к пивоварению"
                             style={{
                                 background: 'rgba(255,255,255,0.06)',
                                 color: '#fff',
@@ -297,7 +292,7 @@ const RecipeConstructor_V2 = () => {
                     <AnimatedHopNeonLogo size={isMobile ? 70 : 120} color={BRAND_ORANGE} />
                 </header>
 
-                <div style={{ display: 'flex', flexDirection: 'column', gap: isMobile ? '1.5rem' : '2.5rem' }}>
+                <div className="recipe-form-sections" style={{ display: 'flex', flexDirection: 'column', gap: isMobile ? '1.5rem' : '2.5rem' }}>
 
                     {/* 1. BASIC INFO */}
                     <GlassCard isMobile={isMobile}>
@@ -311,7 +306,7 @@ const RecipeConstructor_V2 = () => {
                                 <label style={labelStyle}>Стиль</label>
                                 <input style={inputStyle} placeholder="Напр: American IPA" value={recipe.style} onChange={(e) => setRecipe({ ...recipe, style: e.target.value })} />
                             </div>
-                            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.5rem' }}>
+                            <div className="recipe-v2-pair" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.5rem' }}>
                                 <div>
                                     <label style={labelStyle}>Объем (л)</label>
                                     <input type="number" style={inputStyle} value={recipe.batch_size} onChange={(e) => setRecipe({ ...recipe, batch_size: parseFloat(e.target.value) || 0 })} />
@@ -338,7 +333,7 @@ const RecipeConstructor_V2 = () => {
                                         {recipe.mash_steps.length > 1 && <button onClick={() => removeStep(step.id)} style={{ background: 'none', border: 'none', color: DANGER_RED, cursor: 'pointer' }}><X size={18} /></button>}
                                     </div>
                                     <input style={{ ...inputStyle, background: 'transparent', border: 'none', padding: 0, fontSize: '1.1rem', fontWeight: '750' }} value={step.name} onChange={(e) => updateStep(step.id, 'name', e.target.value)} />
-                                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+                                    <div className="recipe-v2-pair" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
                                         <div style={{ position: 'relative' }}><input type="number" style={inputStyle} value={step.temp} onChange={(e) => updateStep(step.id, 'temp', parseInt(e.target.value))} /><span style={{ position: 'absolute', right: '12px', top: '50%', transform: 'translateY(-50%)', fontWeight: '800', color: TEXT_MUTED }}>°C</span></div>
                                         <div style={{ position: 'relative' }}><input type="number" style={inputStyle} value={step.duration} onChange={(e) => updateStep(step.id, 'duration', parseInt(e.target.value))} /><span style={{ position: 'absolute', right: '12px', top: '50%', transform: 'translateY(-50%)', fontWeight: '800', color: TEXT_MUTED }}>мин</span></div>
                                     </div>
@@ -356,21 +351,21 @@ const RecipeConstructor_V2 = () => {
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                             {recipe.ingredients.map((ing) => (
                                 <div key={ing.id} style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem', paddingBottom: '1rem', borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
-                                    <div style={{ display: 'flex', gap: '0.8rem' }}>
+                                    <div className="recipe-v2-pair" style={{ display: 'flex', gap: '0.8rem' }}>
                                         <select value={ing.type} onChange={(e) => updateIngredient(ing.id, 'type', e.target.value)} style={{ ...inputStyle, flex: '0 0 110px', padding: '0.6rem' }}>
-                                            {['Солод', 'Хмель', 'Дрожжи', 'Вода', 'Добавка'].map(t => <option key={t} value={t} style={{ background: '#1a1a1a' }}>{t}</option>)}
+                                            {RECIPE_INGREDIENT_TYPES.map(t => <option key={t} value={t} style={{ background: '#1a1a1a' }}>{t}</option>)}
                                         </select>
-                                        {['Солод', 'Хмель', 'Дрожжи'].includes(ing.type) ? (
+                                        {INGREDIENT_DICTIONARY_KEYS[ing.type] ? (
                                             <select style={{ ...inputStyle, padding: '0.6rem', flex: 1 }} value={ing.name} onChange={(e) => updateIngredient(ing.id, 'name', e.target.value)}>
                                                 <option value="" style={{ background: '#1a1a1a' }}>Выбрать...</option>
-                                                {dictionary[ing.type === 'Солод' ? 'malt' : ing.type === 'Хмель' ? 'hop' : 'yeast'].map(i => <option key={i.id} value={i.name} style={{ background: '#1a1a1a' }}>{i.name}</option>)}
+                                                {dictionary[INGREDIENT_DICTIONARY_KEYS[ing.type]].map(i => <option key={i.id} value={i.name} style={{ background: '#1a1a1a' }}>{i.name}</option>)}
                                             </select>
                                         ) : (
                                             <input style={{ ...inputStyle, padding: '0.6rem', flex: 1 }} placeholder={ing.type === 'Вода' ? 'Покупная' : 'Название'} value={ing.name} onChange={(e) => updateIngredient(ing.id, 'name', e.target.value)} />
                                         )}
                                     </div>
                                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                                        <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+                                        <div className="recipe-v2-pair" style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
                                             <input type="number" style={{ ...inputStyle, width: '100px', padding: '0.6rem' }} placeholder="Кол-во" value={ing.amount} onChange={(e) => updateIngredient(ing.id, 'amount', parseFloat(e.target.value) || '')} />
                                             <select style={{ ...inputStyle, width: '80px', padding: '0.6rem' }} value={ing.unit} onChange={(e) => updateIngredient(ing.id, 'unit', e.target.value)}>
                                                 {['кг', 'г', 'л', 'шт'].map(u => <option key={u} value={u} style={{ background: '#1a1a1a' }}>{u}</option>)}
@@ -387,29 +382,30 @@ const RecipeConstructor_V2 = () => {
                     <GlassCard isMobile={isMobile}>
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: isMobile ? '1.5rem' : '3rem' }}>
                             <h3 style={{ ...sectionHeaderStyle, marginBottom: 0 }}><Clock size={20} color={BRAND_ORANGE} /> График хмеля</h3>
-                            <button onClick={addHop} style={{ background: 'rgba(255,152,0,0.08)', color: BRAND_ORANGE, border: `1px solid ${BRAND_ORANGE}44`, padding: isMobile ? '0.6rem 1rem' : '0.8rem 1.5rem', borderRadius: '12px', fontWeight: '800' }}>+ ХМЕЛЬ</button>
+                            <button onClick={addHop} disabled={hopSchedule.planned.size === 0} style={{ background: 'rgba(255,152,0,0.08)', color: BRAND_ORANGE, border: `1px solid ${BRAND_ORANGE}44`, padding: isMobile ? '0.6rem 1rem' : '0.8rem 1.5rem', borderRadius: '12px', fontWeight: '800' }}>+ ХМЕЛЬ</button>
                         </div>
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                             {recipe.hop_additions.map((hop) => (
                                 <div key={hop.id} style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem', paddingBottom: '1rem', borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
-                                    <select value={hop.name} onChange={(e) => updateHop(hop.id, 'name', e.target.value)} style={{ ...inputStyle, padding: '0.6rem' }}>
+                                    <select value={hopSchedule.planned.has(hop.name) ? hop.name : ''} onChange={(e) => updateHop(hop.id, 'name', e.target.value)} style={{ ...inputStyle, padding: '0.6rem' }}>
                                         <option value="" style={{ background: '#1a1a1a' }}>Сорт хмеля...</option>
-                                        {dictionary.hop.map(h => <option key={h.id} value={h.name} style={{ background: '#1a1a1a' }}>{h.name}</option>)}
+                                        {Array.from(hopSchedule.planned.keys(), name => <option key={name} value={name} style={{ background: '#1a1a1a' }}>{name}</option>)}
                                     </select>
-                                    <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
-                                        <div style={{ position: 'relative', flex: 1 }}><input type="number" style={inputStyle} value={hop.amount} onChange={(e) => updateHop(hop.id, 'amount', parseFloat(e.target.value) || 0)} /><span style={{ position: 'absolute', right: '12px', top: '50%', transform: 'translateY(-50%)', fontWeight: '800', color: TEXT_MUTED }}>г.</span></div>
+                                    <div className="recipe-v2-pair" style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
+                                        <div style={{ position: 'relative', flex: 1 }}><input type="number" min="0" step="any" style={inputStyle} value={hop.amount} onChange={(e) => updateHop(hop.id, 'amount', e.target.value === '' ? '' : e.target.valueAsNumber)} /><span style={{ position: 'absolute', right: '12px', top: '50%', transform: 'translateY(-50%)', fontWeight: '800', color: TEXT_MUTED }}>г.</span></div>
                                         <div style={{ position: 'relative', flex: 1.5 }}><input type="number" style={inputStyle} value={hop.time} onChange={(e) => updateHop(hop.id, 'time', parseInt(e.target.value) || 0)} /><span style={{ position: 'absolute', right: '12px', top: '50%', transform: 'translateY(-50%)', fontWeight: '800', color: TEXT_MUTED }}>мин</span></div>
                                         <button onClick={() => removeHop(hop.id)} style={{ background: 'none', border: 'none', color: DANGER_RED }}><Trash2 size={18} /></button>
                                     </div>
                                 </div>
                             ))}
                         </div>
+                        <HopScheduleFeedback {...hopSchedule} />
                     </GlassCard>
 
                 </div>
 
                 {/* BOTTOM ACTION BAR */}
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem', marginTop: '4rem', padding: isMobile ? '1.5rem' : '2.5rem', background: 'rgba(255, 255, 255, 0.03)', borderRadius: isMobile ? '24px' : '40px', border: '1px solid rgba(255,255,255,0.08)', backdropFilter: 'blur(20px)' }}>
+                <div className="recipe-v2-actions" style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem', marginTop: '4rem', padding: isMobile ? '1.5rem' : '2.5rem', background: 'rgba(255, 255, 255, 0.03)', borderRadius: isMobile ? '24px' : '40px', border: '1px solid rgba(255,255,255,0.08)', backdropFilter: 'blur(20px)' }}>
                     <div style={{ display: 'flex', gap: isMobile ? '0.8rem' : '1.5rem' }}>
                         <button onClick={() => handleSave(false)} disabled={saving} style={{ flex: 1, background: 'rgba(255,255,255,0.05)', color: '#fff', border: '1px solid rgba(255,255,255,0.1)', padding: isMobile ? '1.2rem' : '1.4rem', borderRadius: '16px', fontWeight: '800', cursor: 'pointer' }}>СОХРАНИТЬ</button>
                         <motion.button whileTap={{ scale: 0.95 }} onClick={() => handleSave(true)} disabled={saving} style={{ flex: 2, background: BRAND_ORANGE, color: '#000', border: 'none', padding: isMobile ? '1.2rem' : '1.4rem', borderRadius: '16px', fontWeight: '950', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.8rem', boxShadow: `0 0 30px ${BRAND_ORANGE}55` }}>
